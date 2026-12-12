@@ -1,1 +1,6 @@
 #metrics{margin:1rem 0}.mesh-scroll{overflow:auto}.mesh-scroll table{width:100%;border-collapse:collapse}.mesh-scroll th,.mesh-scroll td{text-align:left;padding:.65rem;border-bottom:1px solid #64748b55;white-space:nowrap}.mesh-bars{display:flex;align-items:end;gap:4px;height:150px}.mesh-bars span{flex:1;background:#38bdf8;min-height:2px}.mesh-value{font-size:2rem;font-weight:bold}.mesh-bars:empty:after{content:'No data yet';align-self:center}
+
+.mesh-title-line{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.mesh-title-line h2{margin-bottom:0}
+.metar-status-light{display:inline-block;flex:0 0 .85rem;width:.85rem;height:.85rem;border-radius:50%;background:#e03142;box-shadow:0 0 0 3px rgba(224,49,66,.16),0 0 12px rgba(224,49,66,.55);border:1px solid rgba(255,255,255,.45)}
+.metar-status-light[data-state="online"]{background:#2fda83;box-shadow:0 0 0 3px rgba(47,218,131,.16),0 0 12px rgba(47,218,131,.55)}

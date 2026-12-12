@@ -1,0 +1,11 @@
+[Unit]
+Description=METAR-BOT status heartbeat
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=greg
+EnvironmentFile=/etc/kc8gw-metar-status.env
+ExecCondition=/usr/bin/systemctl is-active --quiet kc8gw-metar.service
+ExecStart=/usr/bin/python3 /home/greg/kc8gw-metar/metar_heartbeat.py
