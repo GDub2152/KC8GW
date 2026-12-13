@@ -6,3 +6,10 @@
   const btn=q('.menu-toggle'),nav=q('#site-nav');
   if(btn&&nav){btn.addEventListener('click',()=>{const open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));});nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus();}});}
 })();
+
+(() => {
+  const groups=[...document.querySelectorAll('.nav-group')];
+  const closeAll=except=>groups.forEach(g=>{if(g!==except)g.open=false;});
+  document.addEventListener('click',e=>closeAll(e.target.closest('.nav-group')));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();});
+})();
