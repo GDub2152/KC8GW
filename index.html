@@ -1,128 +1,69 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#03080f">
-  <meta name="description" content="KC8GW amateur radio, aviation, ADS-B, GMRS and Raspberry Pi operations center in Northeast Ohio.">
-  <title>Home | KC8GW</title>
-  <link rel="icon" href="assets/images/kc8gw-patch.png">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261213">
-<link rel="stylesheet" href="assets/css/cleanup.css?v=20261213"></head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152c">
+<meta name="description" content="KC8GW: amateur radio and aviation from Sharon Center, Ohio.">
+<title>KC8GW | Radio and aviation</title>
+<link rel="icon" href="assets/images/kc8gw-patch.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/shell.css?v=1"><link rel="stylesheet" href="assets/css/v2.css?v=2">
+</head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="topbar">
-  <a class="logo-wrap" href="index.html" aria-label="KC8GW home"><img class="logo" src="assets/images/kc8gw-patch.png" alt="KC8GW patch"></a>
-  <div class="brand"><h1>KC8GW</h1><p>AMATEUR EXTRA · GMRS WSGZ373</p><p><b>COMMUNICATE</b> · <span class="blue-text">FLY</span> · <span class="red-text">EXPLORE</span></p></div>
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">MENU</button>
-  <nav id="site-nav" aria-label="Main navigation"><a href="index.html" class="active" aria-current="page">HOME</a><details class="nav-group" name="site-menu"><summary>RADIO</summary><div><a href="qrz.html">QRZ</a><a href="netfinder.html">NETS</a><a href="dx.html">DX TRACKER</a><a href="roadmap.html">ROAD MAP</a><a href="mesh.html">MESH</a></div></details><details class="nav-group" name="site-menu"><summary>AVIATION</summary><div><a href="liveatc.html">LIVE ATC</a><a href="adsb.html">ADS-B</a></div></details><details class="nav-group" name="site-menu"><summary>CONDITIONS</summary><div><a href="weather.html">WEATHER</a><a href="propagation.html">SOLAR</a></div></details><details class="nav-group" name="site-menu"><summary>MORE</summary><div><a href="sports.html">SPORTS</a><a href="media.html">MEDIA</a></div></details><a href="contact.html">CONTACT</a></nav>
-</header>
-<div class="ticker" aria-label="Station status">
-  <span><i class="status-dot"></i> KC8GW ONLINE</span><span>Kp <b id="tickerKp">—</b></span><span>UTC <b data-utc-clock>--:--:--</b></span><span class="alert">73 &amp; GOOD DX!</span>
-</div>
-<main id="main-content" class="home-main">
-  <section class="cockpit-hero" aria-labelledby="hero-title">
-    <div class="hero-shade"></div>
-    <div class="hero-copy">
-      <p class="eyebrow">NORTHEAST OHIO</p>
-      <h2 id="hero-title">RADIO MEETS<br><span>AVIATION</span></h2>
-      <p class="subtitle">A personal operations center for amateur radio, ADS-B aircraft tracking, aviation, GMRS, SDR and Raspberry Pi projects.</p>
-      <div class="hero-buttons">
-        <a class="btn primary" href="propagation.html">View Solar Conditions</a>
-        <a class="btn" href="adsb.html">Open ADS-B Center</a>
-        <a class="btn danger" href="https://www.qrz.com/db/KC8GW" target="_blank" rel="noopener">KC8GW on QRZ</a>
-      </div>
-    </div>
-    <aside class="hero-status" aria-label="Current station information">
-      <div><span>LOCAL</span><strong data-local-clock>--:--:--</strong></div>
-      <div><span>UTC</span><strong data-utc-clock>--:--:--</strong></div>
-    </aside>
-  </section>
+<header id="site-header"></header>
+<main id="main-content">
+<div class="mast"><div class="wrap">
+  <div>
+    <h1>KC8GW</h1>
+    <p>Greg in Sharon Center, Ohio, grid EN91dc. Ham radio, aircraft tracking and Raspberry Pi projects.</p>
+    <div class="clocks"><div class="clock"><b data-local-clock>--:--</b><span>Your time</span></div><div class="clock"><b data-utc-clock>--:--</b><span>UTC</span></div></div>
+  </div>
+  <img src="assets/images/kc8gw-patch.png" alt="KC8GW station patch">
+</div></div>
 
+<section class="wrap">
+  <div class="row-head"><h2>Next on the air</h2><a href="netfinder.html">See all nets</a></div>
+  <ul class="strips" id="nextNets"><li class="strip empty">Loading the net schedule…</li></ul>
+  <p class="note">Times are Eastern. Schedules can change, so confirm with the net.</p>
+</section>
 
-  <section class="section-heading">
-    <div><p class="eyebrow">LIVE INSTRUMENTS</p><h2>Operations Dashboard</h2></div>
-    <p>Current public data and direct links to the tools used around the KC8GW station.</p>
-  </section>
+<section class="wrap pair">
+  <div>
+    <h2>Weather at the station</h2>
+    <b class="temp" id="weatherTemp">—°</b><span id="weatherCondition">Loading weather…</span>
+    <div class="metrics"><div><span>Humidity</span><b id="weatherHumidity">—</b></div><div><span>Wind</span><b id="weatherWind">—</b></div><div><span>Pressure</span><b id="weatherPressure">—</b></div><div><span>Rain today</span><b id="weatherRain">—</b></div></div>
+    <p class="note" id="weatherStatus">Loading station data…</p>
+    <a href="weather.html">Forecast and details</a>
+  </div>
+  <div>
+    <h2>HF conditions</h2>
+    <div class="metrics"><div><span>Kp index</span><b id="homeKp">—</b></div><div><span>Solar flux</span><b id="homeFlux">—</b></div><div><span>Blackout</span><b id="homeR">—</b></div><div><span>Storm</span><b id="homeG">—</b></div></div>
+    <div id="homeBandGrid" aria-live="polite"></div>
+    <p class="note" id="homeSolarStatus">Loading NOAA data…</p>
+    <p class="note">Band ratings are estimates from Kp and solar flux.</p>
+    <a href="propagation.html">Full solar report</a>
+  </div>
+</section>
 
-  <section class="dashboard-grid">
-    <article class="instrument solar-card span6">
-      <header><div><span class="panel-kicker">SPACE WEATHER</span><h3>Solar Conditions</h3></div><a href="propagation.html">DETAILS →</a></header>
-      <div class="body">
-        <div class="metric-grid four">
-          <div><span>Kp Index</span><b id="homeKp">—</b><small>Geomagnetic</small></div>
-          <div><span>Solar Flux</span><b id="homeFlux">—</b><small>F10.7</small></div>
-          <div><span>Radio Blackout</span><b id="homeR">—</b><small>NOAA R Scale</small></div>
-          <div><span>Geomagnetic</span><b id="homeG">—</b><small>NOAA G Scale</small></div>
-        </div>
-        <p class="update-note" id="homeSolarStatus">Loading NOAA space-weather data…</p>
-      </div>
-    </article>
+<section class="wrap"><h2>Around the station</h2><div class="index"><div><h3>Radio</h3><a href="netfinder.html">Find a net</a><a href="roadmap.html">Repeater road map</a><a href="dx.html">DX tracker</a><a href="mesh.html">Mesh networks</a><a href="qrz.html">Station profile</a></div><div><h3>Aviation</h3><a href="liveatc.html">Live air traffic audio</a><a href="adsb.html">ADS-B aircraft</a></div><div><h3>Conditions</h3><a href="weather.html">Weather and forecast</a><a href="propagation.html">Solar and propagation</a></div><div><h3>More</h3><a href="media.html">Photos and video</a><a href="sports.html">Cleveland sports</a><a href="contact.html">Contact me</a><a href="https://www.parma575.com/">Parma 575</a></div></div></section>
 
-    <article class="instrument weather-card span6">
-      <header><div><span class="panel-kicker">LOCAL WEATHER</span><h3>Current Conditions</h3></div><a href="weather.html">DETAILS →</a></header>
-      <div class="body weather-layout">
-        <div class="weather-primary"><b id="weatherTemp">—°</b><span id="weatherCondition">Loading weather…</span></div>
-        <div class="weather-details">
-          <div><span>Humidity</span><b id="weatherHumidity">—%</b></div>
-          <div><span>Wind / Gust</span><b id="weatherWind">— mph</b></div>
-          <div><span>Barometer</span><b id="weatherPressure">— inHg</b></div>
-          <div><span>Rain Today</span><b id="weatherRain">— in</b></div>
-        </div>
-      </div>
-      <div class="weather-mini-footer"><span id="weatherStatus">Loading KC8GW personal-station data…</span><a href="https://www.wunderground.com/dashboard/pws/KOHWADSW119" target="_blank" rel="noopener">KC8GW PWS on Weather Underground ↗</a></div>
-    </article>
-
-    <article class="instrument span12">
-      <header><div><span class="panel-kicker">ESTIMATED OUTLOOK</span><h3>HF Band Conditions</h3></div><a href="propagation.html">FULL REPORT →</a></header>
-      <div class="body"><div id="homeBandGrid" class="band-cards" aria-live="polite"><p>Loading estimated conditions…</p></div><p class="disclaimer">Ratings are estimates based on current Kp and F10.7 values. Actual propagation varies by time, path, antenna and local noise.</p></div>
-    </article>
-
-  </section>
-
-  <section class="section-heading compact" id="station-centers"><div><p class="eyebrow">EXPLORE</p><h2>Station Centers</h2></div></section>
-  <section class="feature-grid home-cards">
-    <a class="feature-card" href="qrz.html"><span class="feature-icon">CQ</span><div><h3>Amateur Radio</h3><p>KC8GW station profile, license information and QRZ resources.</p></div><b>OPEN →</b></a>
-    <a class="feature-card" href="netfinder.html"><span class="feature-icon">NET</span><div><h3>Live Net Finder</h3><p>Find scheduled RF, AllStar and EchoLink nets, including nearby RF activity.</p></div><b>FIND A NET →</b></a>
-    <a class="feature-card" href="roadmap.html"><span class="feature-icon">MAP</span><div><h3>Repeater Road Map</h3><p>Import your repeater CSV and explore nearby repeaters by band and distance.</p></div><b>OPEN MAP →</b></a>
-    <a class="feature-card" href="mesh.html"><span class="feature-icon">⬡</span><div><h3>Mesh Networks</h3><p>MeshCore and Meshtastic in Northeast Ohio.</p></div><b>OPEN →</b></a>
-    <a class="feature-card" href="liveatc.html"><span class="feature-icon">ATC</span><div><h3>Live Air Traffic</h3><p>Official LiveATC links for Cleveland-area aviation audio.</p></div><b>LISTEN →</b></a>
-    <a class="feature-card" href="adsb.html"><span class="feature-icon">✈</span><div><h3>ADS-B Aircraft</h3><p>Receiver links, aircraft tracking and feeder access information.</p></div><b>OPEN →</b></a>
-    <a class="feature-card" href="sports.html"><span class="feature-icon">◉</span><div><h3>Sports Center</h3><p>Live scores, headlines and Cleveland team highlights.</p></div><b>OPEN →</b></a>
-    <a class="feature-card" href="media.html"><span class="feature-icon">▣</span><div><h3>Media Gallery</h3><p>Station, aircraft, radio and project photos and videos.</p></div><b>OPEN →</b></a>
-  </section>
-
-
-  <section class="links-panel">
-    <div><p class="eyebrow">FREQUENTLY USED</p><h2>Quick Links</h2></div>
-    <div class="quick-links">
-      <a target="_blank" rel="noopener" href="https://www.qrz.com/db/KC8GW">QRZ.com</a>
-      <a target="_blank" rel="noopener" href="https://www.parma575.com/">Parma 575</a>
-      <a target="_blank" rel="noopener" href="https://www.swpc.noaa.gov/">NOAA Space Weather</a>
-      <a target="_blank" rel="noopener" href="https://www.arrl.org/">ARRL</a>
-    </div>
-  </section>
-  <section class="say-hi-panel" aria-labelledby="say-hi-title">
-    <div class="say-hi-copy">
-      <p class="eyebrow">VISITING KC8GW.COM?</p>
-      <h2 id="say-hi-title">👋 Say Hi to KC8GW</h2>
-      <p>I’d love to know you stopped by. Click below to send me a quick hello. If you’re a ham, you can add your callsign so I know who waved!</p>
-      <p class="say-hi-note">No callsign? No problem — it’s completely optional.</p>
-    </div>
-    <form id="sayHiForm" class="say-hi-form" autocomplete="off">
-      <label for="visitorCallsign">Callsign <span>(optional)</span></label>
-      <input id="visitorCallsign" name="callsign" type="text" maxlength="12" inputmode="text" autocomplete="off" placeholder="e.g. W8ABC" aria-describedby="sayHiStatus">
-      <input class="say-hi-honey" id="sayHiWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button id="sayHiButton" class="btn primary say-hi-button" type="submit">👋 SEND MY HELLO</button>
-      <p id="sayHiStatus" class="say-hi-status" role="status" aria-live="polite">One click sends KC8GW a friendly visitor greeting.</p>
-    </form>
-  </section>
+<section class="wrap hello">
+  <div><h2>Say hi to KC8GW</h2><p>I’d love to know you stopped by. Add your callsign if you have one.</p></div>
+  <form id="sayHiForm" class="say-hi-form" autocomplete="off">
+    <label for="visitorCallsign">Callsign (optional)</label>
+    <input id="visitorCallsign" name="callsign" type="text" maxlength="12" placeholder="e.g. W8ABC">
+    <input class="say-hi-honey" id="sayHiWebsite" name="website" type="text" tabindex="-1" aria-hidden="true">
+    <button id="sayHiButton" class="say-hi-button" type="submit">Send my hello</button>
+    <p id="sayHiStatus" class="say-hi-status note" role="status" aria-live="polite"></p>
+  </form>
+</section>
 </main>
-<footer class="footer site-footer home-footer"><div><img src="assets/images/kc8gw-patch.png" alt=""><span><b>KC8GW</b><br>Amateur Extra · WSGZ373</span></div><p>Northeast Ohio · Radio · Aviation</p><p>© <span id="copyrightYear"></span> KC8GW · <b>73!</b></p><div class="visit-count"><img src="https://api.visitorbadge.io/api/visitors?path=kc8gw.com&amp;label=VISITORS&amp;labelColor=%23030a10&amp;countColor=%2300c853" alt="KC8GW website visitor count" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></div>
-</footer><script src="assets/js/config.js"></script>
+<footer id="site-footer"></footer>
+<script src="assets/js/shell.js?v=1"></script>
+<script src="assets/js/config.js"></script>
 <script src="assets/js/weather.js"></script>
-<script src="assets/js/app.js?v=20261213"></script>
+<script src="assets/js/app.js?v=20261214"></script>
+<script src="assets/js/nextnets.js?v=1"></script>
 <script src="assets/js/say-hi.js"></script>
 <script src="assets/js/solar.js"></script>
 </body>

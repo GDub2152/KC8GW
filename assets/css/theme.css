@@ -1,0 +1,6 @@
+/* New colours and type for the inner pages */
+:root{--bg:#07152c;--panel:#0d2247;--panel2:#102a55;--line:#27446f;--green:#f4a81f;--blue:#8ccdf5;--gold:#f4a81f;--text:#f2f6fc;--muted:#a9bad3;--radius:8px}
+body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
+body::after{display:none}
+h1,h2,h3{font-family:BarlowC,Barlow,sans-serif;letter-spacing:0}
+main a:not([class]){color:#8ccdf5}
