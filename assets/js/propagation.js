@@ -299,7 +299,7 @@
   function initMap() {
     if (typeof L === 'undefined') { $('worldMap').innerHTML = '<p class="chart-fail">The map library could not be loaded. Check your connection and refresh.</p>'; return; }
     map = L.map('worldMap', { worldCopyJump: true, minZoom: 1, maxZoom: 6, zoomControl: true, attributionControl: true }).setView([25, QTH.lon], 2);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '© OpenStreetMap contributors © CARTO', subdomains: 'abcd', maxZoom: 6 }).addTo(map);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_5r5r_1_008f2550caa981315fce7065', { attribution: '© OpenStreetMap contributors © CARTO', subdomains: 'abcd', maxZoom: 6 }).addTo(map);
     nightLayer = L.polygon(nightPolygon(new Date()), { color: '#000', weight: 0, fillColor: '#000a1f', fillOpacity: 0.5, interactive: false }).addTo(map);
     L.circleMarker([QTH.lat, QTH.lon], { radius: 6, color: '#ffb326', weight: 2, fillColor: '#ffb326', fillOpacity: 0.9 }).addTo(map).bindTooltip('KC8GW · EN91dc');
     setInterval(() => nightLayer.setLatLngs(nightPolygon(new Date())), 60000);
