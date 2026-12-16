@@ -45,6 +45,20 @@
 <main id="main">
 <div class="wrap page-head"><p class="eyebrow">Worldwide amateur radio spots</p><h1>DX tracker</h1><p>Independent callsign reports collected by a Pi at the station. These are reports from other stations, not live monitoring of anyone’s transmitter.</p></div>
 <div class="wrap stack">
+  <section class="panel" aria-labelledby="personal-title">
+    <header><h2 id="personal-title">KC8GW · Personal callsign tracker</h2></header>
+    <div class="body">
+      <p class="note">Automatic search of the station's KC8GW collector feed. No callsign entry required.</p>
+      <p id="personal-state" role="status">Waiting for collector</p>
+      <div class="readouts" id="personal-metrics"></div>
+      <div class="toolbar"><button type="button" id="personal-refresh">Refresh now</button>
+      <a href="https://pskreporter.info/pskmap.html?preset&callsign=KC8GW&txrx=tx&timerange=86400" target="_blank" rel="noopener">KC8GW on PSK Reporter</a></div>
+      <h3>Latest reports · last 24 hours</h3>
+      <div class="table-wrap"><table><thead><tr><th>UTC</th><th>MHz</th><th>Band</th><th>Mode</th><th>Spotter</th><th>SNR</th><th>Source</th></tr></thead><tbody id="personal-rows"></tbody></table></div>
+      <p class="note">Refreshes every 60 seconds. Reception reports do not indicate live transmitter status.</p>
+    </div>
+  </section>
+
   <section class="panel"><div class="body">
     <p id="dx-state" role="status" style="font-weight:600;margin-bottom:6px">Waiting for collector</p>
     <p id="dx-feeds" class="note" style="margin-bottom:6px"></p>
@@ -103,6 +117,6 @@
 <script src="assets/js/metar-status.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 <!-- FOOTER:END -->
-<script src="assets/js/dx.js" defer></script>
+<script src="assets/js/dx.js?v=20261216-personal" defer></script>
 </body>
 </html>
