@@ -1,12 +1,17 @@
 {
-  "updated": "2026-09-17",
+  "updated": "2026-12-15",
   "disclaimer": "Schedules are informational. Verify with the net or repeater owner before relying on a listing.",
   "nets": [
     {
       "name": "Barometer Net",
       "type": "RF",
       "days": [
-        1
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
       ],
       "time": "07:00",
       "duration": 60,
@@ -16,8 +21,11 @@
       "area": "Doylestown, Ohio",
       "lat": 40.9701,
       "lon": -81.6965,
-      "source": "https://w8wky.org/local-nets/",
-      "notes": "General morning net on the W8WKY repeater."
+      "source": "https://w8wky.org/repeaters/",
+      "notes": "Morning drive-time net run by SARA, Monday through Saturday. Also on AllStar node 48496 and EchoLink W8WKY-R (#580387).",
+      "verified": "2026-12-15",
+      "allstar": "48496",
+      "echolink": "W8WKY-R 580387"
     },
     {
       "name": "Summit County ARES Net",
@@ -28,13 +36,14 @@
       "time": "19:30",
       "duration": 60,
       "tz": "America/New_York",
-      "frequency": "444.550+ MHz",
-      "tone": "PL 131.8",
-      "area": "Akron, Ohio",
+      "frequency": "444.550+ MHz (W8ODJ)",
+      "tone": "PL 131.8 (Akron) / PL 88.5 (Norton input)",
+      "area": "Akron / Norton, Ohio",
       "lat": 41.0814,
       "lon": -81.519,
       "source": "https://w8wky.org/local-nets/",
-      "notes": "ARES training and preparedness net; see source for additional repeater inputs."
+      "notes": "ARES training and preparedness net. Digital (MT63-2K) announcements follow the voice portion. See summitares.org for other repeater inputs.",
+      "verified": "2026-12-15"
     },
     {
       "name": "Parma Radio Club Net",
@@ -119,7 +128,7 @@
       "time": "09:00",
       "duration": 60,
       "tz": "America/New_York",
-      "frequency": "7.245 MHz \u00b1 QRM",
+      "frequency": "7.245 MHz ± QRM",
       "tone": "LSB",
       "area": "HF / Worldwide",
       "source": "https://www.eastcoastreflector.com/welcome-to-ecr/",
@@ -196,7 +205,7 @@
       "notes": "Thursday HF net listing; frequency may move for QRM."
     },
     {
-      "name": "Ohio Single Sideband Net \u2014 Morning",
+      "name": "Ohio Single Sideband Net — Morning",
       "type": "HF",
       "band": "80m",
       "days": [
@@ -218,7 +227,7 @@
       "notes": "Daily Ohio traffic net."
     },
     {
-      "name": "Ohio Single Sideband Net \u2014 Afternoon",
+      "name": "Ohio Single Sideband Net — Afternoon",
       "type": "HF",
       "band": "80m",
       "days": [
@@ -240,7 +249,7 @@
       "notes": "Daily Ohio traffic net."
     },
     {
-      "name": "Ohio Single Sideband Net \u2014 Evening",
+      "name": "Ohio Single Sideband Net — Evening",
       "type": "HF",
       "band": "80m",
       "days": [
@@ -260,6 +269,521 @@
       "area": "Ohio / regional",
       "source": "https://arrl-ohio.org/ohio-section-traffic-manager/",
       "notes": "Daily Ohio traffic net."
+    },
+    {
+      "name": "Pajama Net",
+      "type": "RF",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "time": "19:30",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "444.200+ MHz (N8XPK)",
+      "tone": "PL 131.8 (tone in only)",
+      "area": "Akron, Ohio",
+      "lat": 41.0814,
+      "lon": -81.519,
+      "source": "https://w8wky.org/local-nets/",
+      "notes": "Informal nightly roundtable.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "SARA Tuesday Night Net",
+      "type": "RF",
+      "days": [
+        2
+      ],
+      "time": "20:00",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "147.390+ MHz (W8WKY)",
+      "tone": "PL 114.8",
+      "area": "Doylestown, Ohio",
+      "lat": 40.9701,
+      "lon": -81.6965,
+      "source": "https://w8wky.org/local-nets/",
+      "notes": "Silvercreek ARA weekly net, open to all licensed amateurs: club info, announcements, trivia.",
+      "verified": "2026-12-15",
+      "allstar": "48496",
+      "echolink": "W8WKY-R 580387"
+    },
+    {
+      "name": "The Beacon Net",
+      "type": "RF",
+      "days": [
+        0,
+        3
+      ],
+      "time": "22:00",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "147.390+ MHz (W8WKY)",
+      "tone": "PL 114.8",
+      "area": "Doylestown, Ohio",
+      "lat": 40.9701,
+      "lon": -81.6965,
+      "source": "https://w8wky.org/repeaters/",
+      "notes": "Late-evening net run by SARA, Sundays and Wednesdays.",
+      "verified": "2026-12-15",
+      "allstar": "48496",
+      "echolink": "W8WKY-R 580387"
+    },
+    {
+      "name": "CFARC Weekly Net",
+      "type": "RF",
+      "days": [
+        1
+      ],
+      "time": "20:30",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "147.270+ MHz (W8VPV)",
+      "tone": "PL 110.9",
+      "area": "Cuyahoga Falls, Ohio",
+      "lat": 41.1339,
+      "lon": -81.4846,
+      "source": "https://w8wky.org/local-nets/",
+      "notes": "Cuyahoga Falls ARC weekly club net. The VHF repeater tone is usually turned off during nets.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "Portage County ARS Weekly Net (PCARS)",
+      "type": "RF",
+      "days": [
+        4
+      ],
+      "time": "20:00",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "146.895- MHz (Kent)",
+      "tone": "PL 118.8",
+      "area": "Kent, Ohio",
+      "lat": 41.1537,
+      "lon": -81.3579,
+      "source": "https://www.portcars.org/wp/?page_id=194",
+      "notes": "All licensed amateurs welcome. Rootstown input uses PL 110.9.",
+      "verified": "2026-12-15",
+      "echolink": "K8BF-L 508081"
+    },
+    {
+      "name": "Wayne Amateur Radio Club Net",
+      "type": "RF",
+      "days": [
+        3
+      ],
+      "time": "20:00",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "147.210+ MHz (W8WOO)",
+      "tone": "PL 88.5",
+      "area": "Wooster, Ohio",
+      "lat": 40.8051,
+      "lon": -81.9351,
+      "source": "https://w8wky.org/local-nets/",
+      "notes": "Weekly club net of the Wayne Amateur Radio Club.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "The Watch Net",
+      "type": "RF",
+      "days": [
+        2
+      ],
+      "time": "21:00",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "146.670- MHz",
+      "tone": "PL 71.9",
+      "area": "Millersburg, Ohio",
+      "lat": 40.5542,
+      "lon": -81.9179,
+      "source": "https://w8wky.org/local-nets/",
+      "notes": "Weekly net listed by SARA; no further details published.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "West Stark Information Net",
+      "type": "RF",
+      "days": [
+        5
+      ],
+      "weeks": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "time": "21:00",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "147.180+ MHz (W8NP)",
+      "tone": "PL 110.9",
+      "area": "Massillon, Ohio",
+      "lat": 40.7967,
+      "lon": -81.5215,
+      "source": "https://w8wky.org/local-nets/",
+      "notes": "Not held on the first Friday of the month. Note: RepeaterBook lists 8:00 PM; SARA lists 9:00 PM. Verify.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "Sunday Evening 6m Net",
+      "type": "RF",
+      "days": [
+        0
+      ],
+      "time": "19:00",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "53.170- MHz (N8XPK, linked)",
+      "tone": "PL 107.2 (Akron input)",
+      "area": "Akron / linked repeaters, Ohio",
+      "lat": 41.0814,
+      "lon": -81.519,
+      "source": "https://w8wky.org/local-nets/",
+      "notes": "Multi-state 6 m net on linked repeaters. Other inputs: Loudonville 110.9, Medina/Lafayette Twp 114.8, Stone Creek 123.0, Richfield 136.5.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "BOLO Net (Wayne Co. ARES)",
+      "type": "RF",
+      "days": [
+        1
+      ],
+      "time": "20:00",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "DMR TG 311070 (W8WOO 443.175 CC1 TS1; KA8OAD 444.5125 CC7 TS2)",
+      "tone": "Brandmeister",
+      "area": "Wooster, Ohio",
+      "lat": 40.8051,
+      "lon": -81.9351,
+      "source": "https://w8wky.org/local-nets/",
+      "notes": "Training and test net of Wayne Co. ARES and the Wayne ARC. Also heard on W8NP Alliance 444.7875.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "Ohio ARES DMR Net",
+      "type": "RF",
+      "days": [
+        1
+      ],
+      "time": "20:30",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "DMR TG 3139 (W8WOO 443.175 CC1 TS2; KA8OAD 444.5125 CC7 TS2)",
+      "tone": "Brandmeister",
+      "area": "Wooster, Ohio",
+      "lat": 40.8051,
+      "lon": -81.9351,
+      "source": "https://w8wky.org/local-nets/",
+      "notes": "Check-in-only net testing DMR interoperability, by Ohio ARES region.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "North Coast ARC Technical Net",
+      "type": "RF",
+      "days": [
+        3
+      ],
+      "time": "19:00",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "145.290- MHz (N8NC)",
+      "tone": "PL 110.9",
+      "area": "Brunswick, Ohio",
+      "lat": 41.2381,
+      "lon": -81.8418,
+      "source": "https://www.arrl.org/Groups/view/north-coast-arc/type:club",
+      "notes": "Weekly technical round table. Early check-ins from 6:45 PM. Tone from RepeaterBook; confirm with the club.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "North Coast ARC Information Net / Amateur Radio Newsline",
+      "type": "RF",
+      "days": [
+        0
+      ],
+      "time": "20:00",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "145.290- MHz (N8NC)",
+      "tone": "PL 110.9",
+      "area": "Brunswick, Ohio",
+      "lat": 41.2381,
+      "lon": -81.8418,
+      "source": "https://www.arrl.org/Groups/view/north-coast-arc",
+      "notes": "Newsline airs on the Sunday information net. Note: ARRL club page says 8:00 PM; RepeaterBook says 9:00 PM. Verify.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "Medina Digital Net (K8MD)",
+      "type": "RF",
+      "days": [
+        3
+      ],
+      "weeks": [
+        4
+      ],
+      "time": "20:00",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "145.190- MHz (K8MD)",
+      "tone": "PL 110.9 / NAC 293",
+      "area": "Medina, Ohio",
+      "lat": 41.1384,
+      "lon": -81.8637,
+      "source": "https://www.repeaterbook.com/repeaters/details.php?ID=128&state_id=39",
+      "notes": "Fourth Wednesday of the month; digital net using fldigi.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "Woodchuck ARC Weekly Net",
+      "type": "RF",
+      "days": [
+        3
+      ],
+      "time": "20:00",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "145.310- MHz",
+      "tone": "See club listing",
+      "area": "Parma, Ohio",
+      "lat": 41.4048,
+      "lon": -81.7229,
+      "source": "https://www.arrl.org/Groups/view/woodchuck-arc",
+      "notes": "Weekly net on the Woodchuck ARC 2 m repeater. Club also runs a 10 m net on Thursdays at 8 PM (28.435 MHz); details unverified.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "Buckeye Net (CW) — Early",
+      "type": "HF",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "time": "18:45",
+      "duration": 30,
+      "tz": "America/New_York",
+      "frequency": "3.580 MHz CW",
+      "band": "80m",
+      "area": "Ohio Section (NTS)",
+      "source": "https://sites.google.com/site/centralohiotrafficnet/faq",
+      "notes": "Ohio Section NTS CW traffic net.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "Buckeye Net (CW) — Late",
+      "type": "HF",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "time": "22:00",
+      "duration": 30,
+      "tz": "America/New_York",
+      "frequency": "3.590 MHz CW",
+      "band": "80m",
+      "area": "Ohio Section (NTS)",
+      "source": "https://sites.google.com/site/centralohiotrafficnet/faq",
+      "notes": "Ohio Section NTS CW traffic net.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "Ohio Slow CW Net",
+      "type": "HF",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "time": "18:00",
+      "duration": 30,
+      "tz": "America/New_York",
+      "frequency": "3.53535 MHz CW",
+      "band": "80m",
+      "area": "Ohio Section",
+      "source": "https://sites.google.com/site/centralohiotrafficnet/faq",
+      "notes": "Slow-speed CW traffic and training net (about 10 wpm), good for new CW operators.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "MARC CW Net",
+      "type": "HF",
+      "days": [
+        0
+      ],
+      "time": "20:00",
+      "duration": 30,
+      "tz": "America/New_York",
+      "frequency": "3.5995 MHz CW (listed as 3.599.5)",
+      "band": "80m",
+      "area": "Ohio",
+      "source": "https://w8wky.org/local-nets/",
+      "notes": "Weekly slow-speed CW practice net. Frequency is a typo-prone listing; verify.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "Cuyahoga Amateur Radio Society (CARS) Weekly Net",
+      "type": "RF",
+      "days": [
+        3
+      ],
+      "time": "20:00",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "Cleveland-area CARS repeater system",
+      "tone": "See club site",
+      "area": "Cleveland / Independence, Ohio",
+      "lat": 41.3861,
+      "lon": -81.6379,
+      "source": "http://www.2cars.org/",
+      "notes": "Open to all amateurs. The club's page does not list the repeater frequency or tone; check 2cars.org.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "Burning River Traffic Net (BRTN)",
+      "type": "RF",
+      "days": [
+        1,
+        4,
+        6
+      ],
+      "time": "21:30",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "145.230- MHz (W8HF)",
+      "tone": "PL 110.9",
+      "area": "Cleveland, Ohio",
+      "lat": 41.4993,
+      "lon": -81.6944,
+      "source": "https://qsl.net/brtn",
+      "notes": "Formal written traffic and traffic-handling training for Cleveland and north central Ohio. Backup: KC8BED 147.150+ PL 110.9; bad days 146.490 simplex. Other days as needed. Source page is old; verify.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "LEARA Weekly Net",
+      "type": "RF",
+      "days": [
+        4
+      ],
+      "time": "20:00",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "146.760- MHz (Cleveland Skywarn); 146.880- backup",
+      "tone": "PL 110.9",
+      "area": "Cleveland, Ohio",
+      "lat": 41.4993,
+      "lon": -81.6944,
+      "source": "https://www.repeaterbook.com/repeaters/details.php?ID=276&state_id=39",
+      "notes": "Lake Erie ARA net as listed on RepeaterBook (reviewed 2025-04-22). RepeaterBook says nets move to 146.88 when the main repeater is down. Verify.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "CFARC HF Band Exploration Net",
+      "type": "HF",
+      "days": [
+        1
+      ],
+      "time": "21:30",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "Rotating weekly: 6m / 10m / 40m / 80m",
+      "band": "rotating",
+      "area": "Cuyahoga Falls / Summit County, Ohio",
+      "source": "https://sites.google.com/cfarc.org/cfarc/about",
+      "notes": "Follows the 8:30 PM Monday 2 m club net. See the CFARC calendar for each week's frequency.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "Woodchuck ARC 10m Net",
+      "type": "HF",
+      "days": [
+        4
+      ],
+      "time": "20:00",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "28.435 MHz",
+      "band": "10m",
+      "area": "Parma / Northeast Ohio",
+      "source": "https://www.arrl.org/Groups/view/woodchuck-arc/type:club",
+      "notes": "Listed on the club's ARRL page (undated). 10 m conditions vary; verify.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "Ohio HF Emergency Preparedness Net",
+      "type": "HF",
+      "days": [
+        2
+      ],
+      "time": "19:00",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "3.850 MHz (or nearby)",
+      "band": "80m",
+      "area": "Ohio",
+      "source": "https://sites.google.com/site/centralohiotrafficnet/news/ohiohfemergencypreparednessnet",
+      "notes": "Ohio ARES HF net; may move up or down the band to avoid interference. Source post is from 2014; verify the current schedule.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "Ohio Digital Emergency Net (OHDEN)",
+      "type": "HF",
+      "days": [
+        2
+      ],
+      "time": "19:45",
+      "duration": 60,
+      "tz": "America/New_York",
+      "frequency": "1.8045 MHz USB (winter) / 3.5845 MHz USB (summer)",
+      "band": "160m",
+      "area": "Ohio",
+      "source": "https://w8kvk.com/SimplexNetSOG/Appendix-C/Ohio-Traffic-Nets.pdf",
+      "notes": "Digital (Olivia 8-500) traffic net; other times as needed. Winter frequency is on 160 m.",
+      "verified": "2026-12-15"
+    },
+    {
+      "name": "Intercontinental Net (INTERCON)",
+      "type": "HF",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "time": "07:00",
+      "duration": 240,
+      "tz": "America/New_York",
+      "frequency": "14.300 MHz",
+      "band": "20m",
+      "area": "International",
+      "source": "http://www.intercontinentalnet.org/",
+      "notes": "Daily 6 AM to 10 AM Central (7 AM to 11 AM Eastern) per a general HF net list; verify.",
+      "verified": "2026-12-15"
     }
   ]
 }
