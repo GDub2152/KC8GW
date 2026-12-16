@@ -18,5 +18,6 @@ Edit `MENU` / `FOOTER` in `scripts/sync-nav.py`, then run `python3 scripts/sync-
 Edit by hand or with `net-manager.html` (downloads a new file; commit it). Only RF nets with `lat`/`lon` are filtered by distance.
 
 ## Notes
+- `propagation.html` uses NOAA SWPC, wheretheiss.at, CelesTrak (TLE), Leaflet and satellite.js (CDN). Each panel fails on its own.
 - LiveATC audio is linked, never copied or restreamed.
 - ADS-B and other live numbers are never invented; empty feeds show as empty.

@@ -320,3 +320,48 @@ tbody tr:hover{background:rgba(60,211,255,.05)}
   .page-head{padding-top:36px}
 }
 @media print{.site-header,.site-footer,.menu-toggle{display:none}body{background:#fff;color:#000}}
+
+/* ---------- Solar / propagation page ---------- */
+.readouts.dash{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.readout[data-level="warn"]{border-color:var(--amber)}
+.readout[data-level="bad"]{border-color:var(--red)}
+.readout[data-level="bad"] b{color:var(--red)}
+.readout[data-level="ok"] b{color:var(--green)}
+.bandtable{font-family:var(--font)}
+.bandtable th,.bandtable td{text-align:center;padding:8px 10px;font-family:var(--font);font-size:.95rem}
+.bandtable th[scope=row]{text-align:left;position:static;font:700 1.15rem var(--font-cond);color:var(--text);letter-spacing:.04em;background:none;text-transform:none}
+.bandtable thead th{position:static}
+.bandtable .now{background:rgba(255,179,38,.09);box-shadow:inset 0 0 0 1px rgba(255,179,38,.35)}
+.pill{display:inline-block;min-width:64px;padding:3px 10px;border-radius:999px;border:1px solid;font:700 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.pill.good{color:var(--green);border-color:var(--green);background:rgba(61,220,132,.1)}
+.pill.fair{color:var(--amber);border-color:var(--amber);background:rgba(255,179,38,.1)}
+.pill.poor{color:var(--red);border-color:#7a3a3a;background:rgba(255,93,93,.06)}
+.world-map{height:440px;background:#07111b;border-radius:0}
+.leaflet-container{font-family:var(--font);background:#07111b}
+.iss-icon{background:none;border:0}
+.status-flag{margin:0 0 14px;padding:8px 12px;border:1px solid var(--line-2);border-radius:6px;font:700 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.status-flag.on{color:#06210f;background:var(--green);border-color:var(--green)}
+.chart svg{width:100%;height:auto;display:block}
+.chart .gl{stroke:#1b3349;stroke-width:1}
+.chart .gl.v{stroke:#12273a}
+.chart .ax{fill:#8ea5b9;font:11px var(--mono)}
+.chart .thr{stroke:#ff5d5d;stroke-width:1;stroke-dasharray:4 4;opacity:.6}
+.chart .ln{fill:none;stroke-width:2;stroke-linejoin:round}
+.chart .ln.amber{stroke:var(--amber)}.chart .ln.cyan{stroke:var(--cyan)}.chart .ln.red{stroke:var(--red)}
+.chart .area{fill:rgba(255,179,38,.14)}
+.chart rect.g{fill:var(--green)}.chart rect.a{fill:var(--amber)}.chart rect.r{fill:var(--red)}
+.chart-fail{color:var(--muted);padding:40px 0;text-align:center}
+.imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.imgs figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.imgs img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#000}
+.imgs figure:nth-child(4) img{object-fit:contain}
+.imgs figcaption{padding:12px 14px;font-size:.9rem;color:var(--muted)}
+.imgs figcaption b{display:block;color:var(--text);font:700 1.05rem var(--font-cond);letter-spacing:.04em;text-transform:uppercase}
+.imgs figcaption span{display:block;margin-top:4px;font:600 .68rem var(--mono);letter-spacing:.12em;color:var(--cyan);text-transform:uppercase}
+.imgs figure.missing img{display:none}
+.imgs figure.missing a::before{content:"Image unavailable right now. Tap to open the source.";display:grid;place-items:center;aspect-ratio:1/1;padding:20px;text-align:center;color:var(--muted)}
+.links.two{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.grid>.stack{display:grid;gap:18px;align-content:start}
+.bandtable{width:100%}
+@media (max-width:560px){.world-map{height:320px}.pill{min-width:54px}}
+.world-map{position:relative;z-index:0;isolation:isolate}

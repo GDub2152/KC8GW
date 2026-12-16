@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Solar &amp; HF propagation · KC8GW</title>
-<meta name="description" content="Live NOAA Kp index, solar flux and estimated HF band conditions.">
+<title>Solar, HF band conditions &amp; ISS tracker · KC8GW</title>
+<meta name="description" content="Live solar flux, Kp, X-ray and solar-wind data, estimated HF band conditions, gray-line map and ISS tracker with pass predictions for Sharon Center, Ohio.">
 <meta name="theme-color" content="#050b13">
 <link rel="canonical" href="https://kc8gw.com/propagation.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KC8GW">
-<meta property="og:title" content="Solar &amp; HF propagation · KC8GW">
-<meta property="og:description" content="Live NOAA Kp index, solar flux and estimated HF band conditions.">
+<meta property="og:title" content="Solar, HF band conditions &amp; ISS tracker · KC8GW">
+<meta property="og:description" content="Live solar flux, Kp, X-ray and solar-wind data, estimated HF band conditions, gray-line map and ISS tracker with pass predictions for Sharon Center, Ohio.">
 <meta property="og:image" content="https://kc8gw.com/assets/images/kc8gw-patch.png">
 <meta property="og:url" content="https://kc8gw.com/propagation.html">
 <link rel="icon" href="assets/images/kc8gw-patch.png" type="image/png">
@@ -19,6 +19,7 @@
 <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=2026-12">
 <noscript><style>.menu-toggle{display:none}</style></noscript>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -42,27 +43,145 @@
 </header>
 <!-- HEADER:END -->
 <main id="main">
-<div class="wrap page-head"><p class="eyebrow">Space weather</p><h1>Solar &amp; propagation</h1><p>Live NOAA space-weather measurements with plain estimates of how the HF bands are likely to behave.</p></div>
-<div class="wrap stack">
+<div class="wrap page-head"><p class="eyebrow">Space weather · HF · satellites</p><h1>Solar &amp; propagation</h1><p>Live NOAA space weather, estimated HF band conditions for the station, a day/night map with the ISS, and the numbers hams actually use.</p></div><div class="wrap stack">
+
+  <!-- Live numbers -->
+  <section aria-labelledby="live-h">
+    <div class="row-head"><h2 id="live-h">Space weather now</h2><span class="note" id="updated">Loading NOAA data…</span></div>
+    <div class="readouts dash">
+      <div class="readout"><span>Solar flux (SFI)</span><b id="mSfi">—</b><small>10.7 cm, sfu</small></div>
+      <div class="readout"><span>Sunspot number</span><b id="mSsn">—</b><small>monthly mean</small></div>
+      <div class="readout"><span>Kp index</span><b id="mKp">—</b><small>0–9 geomagnetic</small></div>
+      <div class="readout"><span>X-ray flux</span><b id="mXray">—</b><small>GOES, 0.1–0.8 nm</small></div>
+      <div class="readout"><span>Solar wind</span><b id="mWind">—</b><small>speed at L1</small></div>
+      <div class="readout"><span>IMF Bz</span><b id="mBz">—</b><small>south (−) = stormy</small></div>
+      <div class="readout"><span>R · radio blackout</span><b id="mR">—</b><small>NOAA scale</small></div>
+      <div class="readout"><span>S · radiation</span><b id="mS">—</b><small>NOAA scale</small></div>
+      <div class="readout"><span>G · geomagnetic</span><b id="mG">—</b><small>NOAA scale</small></div>
+    </div>
+    <p style="margin:12px 0 0"><button class="btn" id="refreshSolar" type="button">Refresh now</button></p>
+  </section>
+
+  <!-- Bands -->
   <div class="grid">
-    <section class="panel s4"><header><h2>Solar data</h2><span class="tag">NOAA SWPC</span></header><div class="body">
-      <div class="readouts" style="grid-template-columns:1fr 1fr">
-        <div class="readout"><span>Kp index</span><b id="kpIndex">—</b></div><div class="readout"><span>F10.7 flux</span><b id="solarFlux">—</b></div>
-        <div class="readout"><span>R scale</span><b id="rScale">—</b></div><div class="readout"><span>G scale</span><b id="gScale">—</b></div>
+    <section class="panel s8" aria-labelledby="bands-h">
+      <header><h2 id="bands-h">HF band conditions</h2><span class="tag" id="bandPeriod">…</span></header>
+      <div class="body">
+        <div id="bandTable" aria-live="polite"></div>
+        <p class="note" id="bandSource" style="margin:12px 0 0"></p>
+        <p class="note" style="margin:4px 0 0">An estimate from solar flux, Kp, flares and the sun’s position at KC8GW, not a measurement of your path. Antenna, power, mode and noise matter as much as the numbers.</p>
       </div>
-      <p id="solarUpdated" class="note" style="margin:14px 0">Loading NOAA data…</p>
-      <button class="btn full" id="refreshSolar" type="button">Refresh</button></div></section>
-    <section class="panel s8"><header><h2>Estimated HF conditions</h2></header><div class="body">
-      <div id="bandGrid" class="bands big" aria-live="polite"></div>
-      <p class="note" style="margin:14px 0 0">A simple estimate from Kp and F10.7 flux. Time of day, season, path, antenna, local noise and solar events matter too.</p></div></section>
+    </section>
+    <div class="s4 stack">
+      <section class="panel"><header><h2>Try these now</h2></header><div class="body">
+        <p id="bestBands" style="margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px"></p>
+        <ul class="tick-list" id="bandNotes"></ul>
+      </div></section>
+      <section class="panel"><header><h2>Sun &amp; moon at KC8GW</h2></header><div class="body">
+        <div class="rows">
+          <div><span>Sunrise</span><b id="sunRise">—</b></div>
+          <div><span>Sunset</span><b id="sunSet">—</b></div>
+          <div><span>Sun elevation</span><b id="sunEl">—</b></div>
+          <div><span>Gray line (rise)</span><b id="grayRise">—</b></div>
+          <div><span>Gray line (set)</span><b id="graySet">—</b></div>
+          <div><span>Moon</span><b id="moonPhase">—</b></div>
+        </div>
+      </div></section>
+    </div>
   </div>
+
+  <!-- Map + ISS -->
   <div class="grid">
-    <section class="panel"><header><h2>How to read it</h2></header><div class="body">
-      <div class="rows"><div><span>Kp 0–2</span><b class="ok">Quiet</b></div><div><span>Kp 3–4</span><b class="warn">Unsettled</b></div><div><span>Kp 5+</span><b class="bad">Storm</b></div></div>
-      <p style="margin-top:14px">Higher solar flux often helps the upper HF bands. Higher Kp generally makes polar and high-latitude paths less reliable.</p></div></section>
-    <section class="panel"><header><h2>Primary sources</h2></header><div class="body"><div class="links"><a class="btn" target="_blank" rel="noopener" href="https://www.swpc.noaa.gov/">NOAA SWPC ↗</a><a class="btn" target="_blank" rel="noopener" href="https://pskreporter.info/">PSK Reporter ↗</a><a class="btn" target="_blank" rel="noopener" href="https://www.dxmaps.com/">DX Maps ↗</a></div></div></section>
+    <section class="panel s8" aria-labelledby="map-h">
+      <header><h2 id="map-h">Day/night map &amp; ISS</h2><span class="tag" id="issStatus">Loading…</span></header>
+      <div class="body" style="padding:0">
+        <div id="worldMap" class="world-map" role="application" aria-label="World map showing day and night and the International Space Station"></div>
+      </div>
+      <div class="body" style="padding-top:12px"><p class="note" style="margin:0">Shaded area is night. The gray line along its edge is where low-band paths are often best. Dashed amber line is the ISS ground track for the next 90 minutes; the blue circle is the area that can hear it.</p></div>
+    </section>
+    <section class="panel s4" aria-labelledby="iss-h">
+      <header><h2 id="iss-h">International Space Station</h2></header>
+      <div class="body">
+        <p id="issOver" class="status-flag">Below the horizon</p>
+        <div class="rows">
+          <div><span>Latitude</span><b id="issLat">—</b></div>
+          <div><span>Longitude</span><b id="issLon">—</b></div>
+          <div><span>Altitude</span><b id="issAlt">—</b></div>
+          <div><span>Speed</span><b id="issVel">—</b></div>
+          <div><span>Azimuth from KC8GW</span><b id="issAz">—</b></div>
+          <div><span>Elevation</span><b id="issEl">—</b></div>
+          <div><span>Distance</span><b id="issRange">—</b></div>
+          <div><span>Lighting</span><b id="issVis">—</b></div>
+        </div>
+      </div>
+    </section>
   </div>
+
+  <div class="grid">
+    <section class="panel"><header><h2>Next ISS passes</h2><span class="tag">Sharon Center, OH</span></header>
+      <div class="body" id="issPasses"><p class="muted">Calculating passes…</p></div></section>
+    <section class="panel"><header><h2>Working the ISS</h2><span class="tag">ARISS</span></header>
+      <div class="body">
+        <div class="rows">
+          <div><span>Voice repeater (FM)</span><b>Up 145.990 · Down 437.800</b></div>
+          <div><span>Repeater access tone</span><b>67.0 Hz</b></div>
+          <div><span>APRS digipeater</span><b>145.825 MHz</b></div>
+          <div><span>Voice / SSTV downlink</span><b>145.800 MHz</b></div>
+        </div>
+        <p class="note" style="margin:12px 0 0">Typical ARISS settings. The station operates in different modes at different times (and sometimes not at all), so check <a href="https://www.ariss.org/" target="_blank" rel="noopener">ariss.org</a> and <a href="https://www.amsat.org/status/" target="_blank" rel="noopener">AMSAT status</a> before you transmit. Listen first, allow for Doppler (about ±3 kHz on 70 cm), and keep it short: many people share it.</p>
+      </div></section>
+  </div>
+
+  <!-- Charts -->
+  <div class="grid">
+    <section class="panel"><header><h2>Geomagnetic Kp · 3 days</h2><span class="tag">3-hour values</span></header><div class="body"><div class="chart" id="kpChart"><p class="muted">Loading…</p></div><p class="note" style="margin:8px 0 0">Kp 0–3 quiet (green), 4 unsettled (amber), 5+ storm (red). Storms hurt polar paths and the low bands.</p></div></section>
+    <section class="panel"><header><h2>X-ray flux · 24 hours</h2><span class="tag">GOES</span></header><div class="body"><div class="chart" id="xrayChart"><p class="muted">Loading…</p></div><p class="note" style="margin:8px 0 0">M and X flares cause sudden daytime HF fade-outs that usually recover within an hour or so.</p></div></section>
+    <section class="panel"><header><h2>Solar wind speed · 6 hours</h2><span class="tag">km/s</span></header><div class="body"><div class="chart" id="windChart"><p class="muted">Loading…</p></div><p class="note" style="margin:8px 0 0">Fast wind (over 500 km/s) from coronal holes stirs up the geomagnetic field a day or two later.</p></div></section>
+    <section class="panel"><header><h2>Magnetic field Bz · 6 hours</h2><span class="tag">nT</span></header><div class="body"><div class="chart" id="bzChart"><p class="muted">Loading…</p></div><p class="note" style="margin:8px 0 0">When Bz turns strongly south (negative) for a while, the Earth’s field is easier to disturb: watch Kp.</p></div></section>
+    <section class="panel s12"><header><h2>Sunspot number · solar cycle 25</h2><span class="tag">Monthly</span></header><div class="body"><div class="chart" id="cycleChart"><p class="muted">Loading…</p></div><p class="note" style="margin:8px 0 0">More sunspots means more ionization and better high-band (15–10m, sometimes 6m) propagation.</p></div></section>
+  </div>
+
+  <!-- Imagery -->
+  <section aria-labelledby="img-h">
+    <div class="row-head"><h2 id="img-h">The sun and the sky, live</h2></div>
+    <div class="imgs">
+      <figure><a href="https://sdo.gsfc.nasa.gov/data/" target="_blank" rel="noopener"><img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_0193.jpg" alt="Latest ultraviolet image of the sun from NASA SDO at 193 angstroms, showing coronal holes" width="512" height="512" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></a><figcaption><b>Corona · 193 Å</b> Dark patches are coronal holes, the source of fast solar wind. <span>NASA SDO</span></figcaption></figure>
+      <figure><a href="https://sdo.gsfc.nasa.gov/data/" target="_blank" rel="noopener"><img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_HMIIC.jpg" alt="Latest visible-light image of the sun from NASA SDO showing sunspots" width="512" height="512" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></a><figcaption><b>Sunspots · visible light</b> Count the dark spots: more means better HF. <span>NASA SDO</span></figcaption></figure>
+      <figure><a href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" target="_blank" rel="noopener"><img src="https://services.swpc.noaa.gov/images/animations/ovation/north/latest.jpg" alt="NOAA 30-minute aurora forecast map for the northern hemisphere" width="512" height="512" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></a><figcaption><b>Aurora forecast · north</b> Ohio sits well south of the oval; aurora on 6m/2m needs a big storm. <span>NOAA SWPC</span></figcaption></figure>
+      <figure><a href="https://www.swpc.noaa.gov/products/d-region-absorption-predictions-d-rap" target="_blank" rel="noopener"><img src="https://services.swpc.noaa.gov/images/animations/d-rap/global/d-rap/latest.png" alt="NOAA D-region absorption prediction map showing where HF radio is being absorbed on the sunlit side of Earth" width="512" height="300" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></a><figcaption><b>D-RAP · HF absorption</b> Warm colors show where flares are soaking up HF right now. <span>NOAA SWPC</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Reference -->
+  <div class="grid">
+    <section class="panel"><header><h2>Meteor showers</h2><span class="tag">Meteor scatter</span></header><div class="body">
+      <div class="rows" id="showers"></div>
+      <p class="note" style="margin:12px 0 0">Typical peak dates (give or take a day). Meteor scatter works on 6m and 2m (MSK144 on 50.260 and 144.150 MHz), best in the hours before dawn.</p>
+    </div></section>
+    <section class="panel"><header><h2>Cheat sheet</h2></header><div class="body">
+      <div class="rows">
+        <div><span>SFI under 80</span><b>Low bands and 20m</b></div>
+        <div><span>SFI 100–150</span><b>15m, 17m and often 12m</b></div>
+        <div><span>SFI over 150</span><b>10m (and maybe 6m) wake up</b></div>
+        <div><span>Kp 0–2</span><b class="ok">Quiet: best DX</b></div>
+        <div><span>Kp 3–4</span><b class="warn">Unsettled</b></div>
+        <div><span>Kp 5+</span><b class="bad">Storm: polar paths fail</b></div>
+      </div>
+    </div></section>
+  </div>
+
+  <section class="panel"><header><h2>Sources &amp; tools</h2></header><div class="body"><div class="links two">
+    <a class="btn" target="_blank" rel="noopener" href="https://www.swpc.noaa.gov/">NOAA Space Weather ↗</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://pskreporter.info/pskmap.html">PSK Reporter map ↗</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.dxmaps.com/">DX Maps ↗</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.spaceweatherlive.com/">SpaceWeatherLive ↗</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://prop.kc2g.com/">KC2G live MUF map ↗</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.n2yo.com/?s=25544">N2YO ISS tracker ↗</a>
+    <a class="btn" href="dx.html">KC8GW DX tracker</a>
+    <a class="btn" href="netfinder.html">Find a net</a>
+  </div></div></section>
 </div>
+
 </main>
 <!-- FOOTER:START -->
 <footer class="site-footer">
@@ -106,6 +225,8 @@
 <script src="assets/js/metar-status.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 <!-- FOOTER:END -->
-<script src="assets/js/solar.js" defer></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/satellite.js@4.1.4/dist/satellite.min.js" crossorigin=""></script>
+<script src="assets/js/propagation.js" defer></script>
 </body>
 </html>
