@@ -1,6 +1,111 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#02070d"><meta name="description" content="Live NOAA solar conditions and amateur-radio propagation estimates."><title>Solar &amp; Propagation | KC8GW</title><link rel="icon" href="assets/images/kc8gw-patch.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/cleanup.css?v=20261213"><link rel="stylesheet" href="assets/css/shell.css?v=1"><link rel="stylesheet" href="assets/css/theme.css?v=1"></head><body><a class="skip-link" href="#main-content">Skip to content</a><header id="site-header"></header><main class="home-main" id="main-content"><section class="page-title"><p class="eyebrow">SPACE WEATHER</p><h2>Solar &amp; Propagation</h2><p class="page-intro">Live NOAA space-weather measurements with practical amateur-radio estimates.</p></section><section class="dashboard-grid">
-<article class="instrument span4"><header><h3>Live Solar Data</h3></header><div class="body"><div class="metric-grid"><div><span>Kp Index</span><b id="kpIndex">—</b></div><div><span>F10.7 Flux</span><b id="solarFlux">—</b></div><div><span>R Scale</span><b id="rScale">—</b></div><div><span>G Scale</span><b id="gScale">—</b></div></div><p id="solarUpdated" class="update-note">Loading NOAA data…</p><button class="btn blue full" id="refreshSolar" type="button">Refresh Data</button></div></article>
-<article class="instrument span8"><header><h3>Estimated HF Conditions</h3></header><div class="body"><div id="bandGrid" class="band-cards" aria-live="polite"></div><p class="disclaimer">These ratings are a simple estimate from Kp and F10.7 flux. Time of day, season, path, antenna, local noise and solar events also matter.</p></div></article>
-<article class="instrument span6"><header><h3>How to Read It</h3></header><div class="body"><div class="status-row"><span>Kp 0–2</span><b class="ok">Quiet</b></div><div class="status-row"><span>Kp 3–4</span><b class="warn">Unsettled</b></div><div class="status-row"><span>Kp 5+</span><b class="bad">Storm</b></div><p>Higher solar flux often helps the upper HF bands. Higher Kp generally makes polar and higher-latitude paths less reliable.</p></div></article>
-<article class="instrument span6"><header><h3>Primary Sources</h3></header><div class="body quick"><a class="btn" target="_blank" rel="noopener" href="https://www.swpc.noaa.gov/">NOAA SWPC</a><a class="btn" target="_blank" rel="noopener" href="https://services.swpc.noaa.gov/">NOAA Data Services</a><a class="btn" target="_blank" rel="noopener" href="https://pskreporter.info/">PSK Reporter</a><a class="btn" target="_blank" rel="noopener" href="https://www.dxmaps.com/">DX Maps</a></div></article></section><script src="assets/js/solar.js"></script></main><footer id="site-footer"></footer><script src="assets/js/shell.js?v=1"></script><script src="assets/js/app.js?v=20261214"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solar &amp; HF propagation · KC8GW</title>
+<meta name="description" content="Live NOAA Kp index, solar flux and estimated HF band conditions.">
+<meta name="theme-color" content="#050b13">
+<link rel="canonical" href="https://kc8gw.com/propagation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KC8GW">
+<meta property="og:title" content="Solar &amp; HF propagation · KC8GW">
+<meta property="og:description" content="Live NOAA Kp index, solar flux and estimated HF band conditions.">
+<meta property="og:image" content="https://kc8gw.com/assets/images/kc8gw-patch.png">
+<meta property="og:url" content="https://kc8gw.com/propagation.html">
+<link rel="icon" href="assets/images/kc8gw-patch.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/images/kc8gw-patch.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=2026-12">
+<noscript><style>.menu-toggle{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- HEADER:START -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="KC8GW home">
+      <img src="assets/images/kc8gw-patch.png" alt="" width="46" height="46">
+      <span><b>KC8GW</b><small>EN91dc · SHARON CENTER, OH</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <details class="nav-group"><summary>Radio</summary><div><a href="netfinder.html">Net finder</a><a href="dx.html">DX tracker</a><a href="roadmap.html">Repeater road map</a><a href="mesh.html">Mesh networks</a><a href="qrz.html">QRZ profile</a><a href="shack.html">The shack</a></div></details>
+      <details class="nav-group"><summary>Aviation</summary><div><a href="liveatc.html">Live ATC</a><a href="adsb.html">ADS-B</a></div></details>
+      <details class="nav-group current"><summary>Conditions</summary><div><a href="weather.html">Weather</a><a href="propagation.html" aria-current="page">Solar &amp; HF</a></div></details>
+      <details class="nav-group"><summary>More</summary><div><a href="projects.html">Projects</a><a href="media.html">Photos &amp; video</a></div></details>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<!-- HEADER:END -->
+<main id="main">
+<div class="wrap page-head"><p class="eyebrow">Space weather</p><h1>Solar &amp; propagation</h1><p>Live NOAA space-weather measurements with plain estimates of how the HF bands are likely to behave.</p></div>
+<div class="wrap stack">
+  <div class="grid">
+    <section class="panel s4"><header><h2>Solar data</h2><span class="tag">NOAA SWPC</span></header><div class="body">
+      <div class="readouts" style="grid-template-columns:1fr 1fr">
+        <div class="readout"><span>Kp index</span><b id="kpIndex">—</b></div><div class="readout"><span>F10.7 flux</span><b id="solarFlux">—</b></div>
+        <div class="readout"><span>R scale</span><b id="rScale">—</b></div><div class="readout"><span>G scale</span><b id="gScale">—</b></div>
+      </div>
+      <p id="solarUpdated" class="note" style="margin:14px 0">Loading NOAA data…</p>
+      <button class="btn full" id="refreshSolar" type="button">Refresh</button></div></section>
+    <section class="panel s8"><header><h2>Estimated HF conditions</h2></header><div class="body">
+      <div id="bandGrid" class="bands big" aria-live="polite"></div>
+      <p class="note" style="margin:14px 0 0">A simple estimate from Kp and F10.7 flux. Time of day, season, path, antenna, local noise and solar events matter too.</p></div></section>
+  </div>
+  <div class="grid">
+    <section class="panel"><header><h2>How to read it</h2></header><div class="body">
+      <div class="rows"><div><span>Kp 0–2</span><b class="ok">Quiet</b></div><div><span>Kp 3–4</span><b class="warn">Unsettled</b></div><div><span>Kp 5+</span><b class="bad">Storm</b></div></div>
+      <p style="margin-top:14px">Higher solar flux often helps the upper HF bands. Higher Kp generally makes polar and high-latitude paths less reliable.</p></div></section>
+    <section class="panel"><header><h2>Primary sources</h2></header><div class="body"><div class="links"><a class="btn" target="_blank" rel="noopener" href="https://www.swpc.noaa.gov/">NOAA SWPC ↗</a><a class="btn" target="_blank" rel="noopener" href="https://pskreporter.info/">PSK Reporter ↗</a><a class="btn" target="_blank" rel="noopener" href="https://www.dxmaps.com/">DX Maps ↗</a></div></div></section>
+  </div>
+</div>
+</main>
+<!-- FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/kc8gw-patch.png" alt="KC8GW station patch" width="72" height="72" loading="lazy">
+        <div>
+          <strong>KC8GW</strong>
+          <p>Greg · Amateur Extra<br>Sharon Center, Ohio · EN91dc<br>GMRS WSGZ373</p>
+        </div>
+      </div>
+      <div>
+        <h4>Radio</h4>
+        <a href="netfinder.html">Net finder</a>
+        <a href="dx.html">DX tracker</a>
+        <a href="roadmap.html">Repeater road map</a>
+        <a href="mesh.html">Mesh networks</a>
+      </div>
+      <div>
+        <h4>Sky &amp; weather</h4>
+        <a href="liveatc.html">Live ATC</a>
+        <a href="adsb.html">ADS-B</a>
+        <a href="weather.html">Weather</a>
+        <a href="propagation.html">Solar &amp; HF</a>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <a href="https://www.qrz.com/db/KC8GW" target="_blank" rel="noopener">QRZ.com</a>
+        <a href="https://www.parma575.com/" target="_blank" rel="noopener">Parma 575</a>
+        <a href="https://www.theblowtorchofparma.com/" target="_blank" rel="noopener">The Blowtorch of Parma</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© <span id="copyrightYear">2026</span> KC8GW · 73 and good DX</span>
+      <span><i class="led" id="metarBotStatus" data-state="unknown" role="img" aria-label="METAR bot status unknown"></i>METAR bot</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/metar-status.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<!-- FOOTER:END -->
+<script src="assets/js/solar.js" defer></script>
+</body>
+</html>

@@ -1,33 +1,22 @@
 # KC8GW.com
 
-Static GitHub Pages website for `kc8gw.com`.
+Static site on GitHub Pages (`CNAME` = kc8gw.com). Plain HTML, one stylesheet, a few small scripts. No build step.
 
-## Publish
+## Layout
+- `*.html` pages. Header and footer are real HTML in every page (they work without JavaScript).
+- `assets/css/site.css` the whole design. Colours are variables at the top.
+- `assets/js/` one script per feature (`netfinder.js`, `mesh.js`, `dx.js`, `weather.js`, `solar.js`, ...). `config.js` holds the ADS-B and weather URLs.
+- `assets/data/` JSON the pages read. **Keep these filenames**: the Pi publisher writes `mesh-meshcore.json`, `mesh-meshtastic.json` and `dx-spots.json`.
+- `cloudflare-worker/` weather and METAR-bot status proxy. `pi/` METAR heartbeat service. Secrets (`WU_API_KEY`, `METAR_STATUS_KEY`) never go in Git.
+- `repeater-road-map/`, `secretary/` stand-alone browser apps.
 
-1. Upload all files to the root of the `GDub2152/KC8GW` repository.
-2. In **Settings → Pages**, publish from `main` and `/ (root)`.
-3. Set the custom domain to `kc8gw.com`.
-4. Enable **Enforce HTTPS** after the DNS check succeeds.
+## Changing the menu or footer
+Edit `MENU` / `FOOTER` in `scripts/sync-nav.py`, then run `python3 scripts/sync-nav.py`. It rewrites the header and footer in every page.
 
-The root `CNAME` file contains `kc8gw.com`.
+## Nets (`assets/data/nets.json`)
+`{updated, disclaimer, nets:[{name, type: RF|HF|ALLSTAR_ECHOLINK, days:[0=Sun..6], weeks:[1-5] optional, time:"HH:MM" Eastern, duration, frequency, tone, band (HF), allstar, echolink, area, lat, lon, source, notes, verified}]}`
+Edit by hand or with `net-manager.html` (downloads a new file; commit it). Only RF nets with `lat`/`lon` are filtered by distance.
 
-## ADS-B local address
-
-Edit `assets/js/config.js` to change the local feeder dashboard address. Live statistics are intentionally not fabricated; configure a public CORS-enabled JSON endpoint before adding them.
-
-
-## Weather setup
-
-Current conditions now come from Weather Underground PWS `KOHWADSW119` through the secure Cloudflare Worker in `cloudflare-worker/`. The seven-day forecast remains Open-Meteo and is clearly labeled as forecast data.
-
-1. Deploy `cloudflare-worker/worker.js` to the existing `kc8gw-weather` Worker.
-2. Add a secret named `WU_API_KEY` in Cloudflare.
-3. Keep the key out of all GitHub files.
-4. Confirm `assets/js/config.js` contains the correct Worker URL.
-
-See `cloudflare-worker/README.md` for exact instructions.
-
-
-
-## LiveATC
-`liveatc.html` uses official launch links only. It does not copy, embed, proxy, or restream LiveATC audio.
+## Notes
+- LiveATC audio is linked, never copied or restreamed.
+- ADS-B and other live numbers are never invented; empty feeds show as empty.

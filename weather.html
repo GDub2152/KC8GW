@@ -1,55 +1,117 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#03080f">
-  <meta name="description" content="Current Parma-area weather, forecast, and a link to the KC8GW Weather Underground personal station.">
-  <title>Weather | KC8GW</title>
-  <link rel="icon" href="assets/images/kc8gw-patch.png">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/cleanup.css?v=20261213"><link rel="stylesheet" href="assets/css/shell.css?v=1"><link rel="stylesheet" href="assets/css/theme.css?v=1"></head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Weather · KC8GW</title>
+<meta name="description" content="Live conditions from KC8GW personal weather station KOHWADSW119 in Sharon Center, Ohio, plus a 7-day forecast.">
+<meta name="theme-color" content="#050b13">
+<link rel="canonical" href="https://kc8gw.com/weather.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KC8GW">
+<meta property="og:title" content="Weather · KC8GW">
+<meta property="og:description" content="Live conditions from KC8GW personal weather station KOHWADSW119 in Sharon Center, Ohio, plus a 7-day forecast.">
+<meta property="og:image" content="https://kc8gw.com/assets/images/kc8gw-patch.png">
+<meta property="og:url" content="https://kc8gw.com/weather.html">
+<link rel="icon" href="assets/images/kc8gw-patch.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/images/kc8gw-patch.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=2026-12">
+<noscript><style>.menu-toggle{display:none}</style></noscript>
+</head>
 <body>
-<a class="skip-link" href="#main-content">Skip to content</a>
-<header id="site-header"></header>
-<main id="main-content">
-  <section class="page-title"><p class="eyebrow">WEATHER CENTER</p><h2>KC8GW Weather</h2><p class="page-intro">Live current conditions measured by Weather Underground station KOHWADSW119, with a separate seven-day Parma-area forecast from Open-Meteo.</p></section>
-
-  <section class="weather-hero instrument">
-    <header><div><span class="panel-kicker">CURRENT CONDITIONS</span><h3 id="stationName">Parma Area Weather</h3></div><span id="weatherCondition">CONNECTING</span></header>
-    <div class="body weather-hero-grid">
-      <div class="weather-big-temp"><b id="weatherTemp">—°</b><span>Current temperature</span><small>Feels like <strong id="weatherFeels">—°</strong></small></div>
-      <div class="weather-compass" aria-label="Wind direction"><div class="compass-ring"><span>N</span><span>E</span><span>S</span><span>W</span><i id="windNeedle"></i></div><b id="weatherWindDir">—</b><small>Wind direction</small></div>
-      <div class="weather-health"><span class="live-badge"><i></i> LIVE PWS DATA</span><p id="weatherStatus">Loading current weather…</p><a class="btn" href="https://www.wunderground.com/dashboard/pws/KOHWADSW119" target="_blank" rel="noopener">Open KC8GW Weather Station</a></div>
-    </div>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- HEADER:START -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="KC8GW home">
+      <img src="assets/images/kc8gw-patch.png" alt="" width="46" height="46">
+      <span><b>KC8GW</b><small>EN91dc · SHARON CENTER, OH</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <details class="nav-group"><summary>Radio</summary><div><a href="netfinder.html">Net finder</a><a href="dx.html">DX tracker</a><a href="roadmap.html">Repeater road map</a><a href="mesh.html">Mesh networks</a><a href="qrz.html">QRZ profile</a><a href="shack.html">The shack</a></div></details>
+      <details class="nav-group"><summary>Aviation</summary><div><a href="liveatc.html">Live ATC</a><a href="adsb.html">ADS-B</a></div></details>
+      <details class="nav-group current"><summary>Conditions</summary><div><a href="weather.html" aria-current="page">Weather</a><a href="propagation.html">Solar &amp; HF</a></div></details>
+      <details class="nav-group"><summary>More</summary><div><a href="projects.html">Projects</a><a href="media.html">Photos &amp; video</a></div></details>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<!-- HEADER:END -->
+<main id="main">
+<div class="wrap page-head"><p class="eyebrow">Weather center</p><h1>KC8GW weather</h1><p>Live conditions from Weather Underground station KOHWADSW119 in Sharon Center, with a seven-day forecast from Open-Meteo.</p></div>
+<div class="wrap stack">
+  <section class="panel"><header><h2 id="stationName">KC8GW Weather Station</h2><span class="tag" id="weatherCondition">Connecting</span></header>
+    <div class="body wx-hero">
+      <div><b id="weatherTemp">—°</b><small>Current temperature</small><small>Feels like <strong id="weatherFeels">—°</strong></small></div>
+      <div aria-label="Wind direction"><div class="compass-ring"><span>N</span><span>E</span><span>S</span><span>W</span><i id="windNeedle"></i></div><b id="weatherWindDir" style="font:700 1.6rem var(--font-cond)">—</b><small>Wind direction</small></div>
+      <div><span class="live-badge"><i></i> LIVE PWS DATA</span><p id="weatherStatus" class="muted" style="margin:10px 0 14px">Loading current weather…</p><a class="btn" href="https://www.wunderground.com/dashboard/pws/KOHWADSW119" target="_blank" rel="noopener">Open station on Weather Underground ↗</a></div>
+    </div></section>
+  <section class="readouts">
+    <div class="readout"><span>Humidity</span><b id="weatherHumidity">—%</b></div>
+    <div class="readout"><span>Dew point</span><b id="weatherDewPoint">—°</b></div>
+    <div class="readout"><span>Wind</span><b id="weatherWindSpeed">— mph</b></div>
+    <div class="readout"><span>Gust</span><b id="weatherGust">— mph</b></div>
+    <div class="readout"><span>Barometer</span><b id="weatherPressure">— inHg</b><small id="pressureTrend">Station pressure</small></div>
+    <div class="readout"><span>Rain today</span><b id="weatherRain">— in</b></div>
+    <div class="readout"><span>Rain rate</span><b id="weatherRainRate">— in/hr</b></div>
+    <div class="readout"><span>UV index</span><b id="weatherUv">—</b><small id="uvLabel"></small></div>
+    <div class="readout"><span>Solar radiation</span><b id="weatherSolar">— W/m²</b></div>
   </section>
-
-  <section class="weather-metrics">
-    <article class="weather-metric"><span>Humidity</span><b id="weatherHumidity">—%</b><small>Relative humidity</small></article>
-    <article class="weather-metric"><span>Dew Point</span><b id="weatherDewPoint">—°</b><small>Outdoor dew point</small></article>
-    <article class="weather-metric"><span>Wind</span><b id="weatherWindSpeed">— mph</b><small>Current sustained wind</small></article>
-    <article class="weather-metric"><span>Wind Gust</span><b id="weatherGust">— mph</b><small>Latest reported gust</small></article>
-    <article class="weather-metric"><span>Barometer</span><b id="weatherPressure">— inHg</b><small id="pressureTrend">Relative pressure</small></article>
-    <article class="weather-metric"><span>Rain Today</span><b id="weatherRain">— in</b><small>Daily rainfall total</small></article>
-    <article class="weather-metric"><span>Rain Rate</span><b id="weatherRainRate">— in/hr</b><small>Current rainfall intensity</small></article>
-    <article class="weather-metric"><span>UV Index</span><b id="weatherUv">—</b><small id="uvLabel">Ultraviolet exposure</small></article>
-    <article class="weather-metric"><span>Solar Radiation</span><b id="weatherSolar">— W/m²</b><small>Measured by the personal station</small></article>
-  </section>
-
-  <section class="dashboard-grid weather-lower">
-    <article class="instrument span8">
-      <header><div><span class="panel-kicker">PARMA AREA</span><h3>7-Day Forecast</h3></div><span>OPEN-METEO</span></header>
-      <div class="body"><div id="forecastGrid" class="forecast-grid"><p>Loading forecast…</p></div><p class="disclaimer">Forecast values are not measured by the personal station. They come from a numerical weather forecast service.</p></div>
-    </article>
-    <article class="instrument span4">
-      <header><div><span class="panel-kicker">PERSONAL STATION</span><h3>Weather Underground</h3></div></header>
-      <div class="body"><div class="data-row"><span>Station ID</span><b>KOHWADSW119</b></div><div class="data-row"><span>Current readings</span><b class="ok">Official PWS API</b></div><div class="data-row"><span>Indoor readings</span><b>Not displayed</b></div><p class="disclaimer">Temperature, humidity, wind, pressure, rainfall, UV and solar readings above come directly from the KOHWADSW119 API feed.</p><a class="btn primary" href="https://www.wunderground.com/dashboard/pws/KOHWADSW119" target="_blank" rel="noopener">View Live Station</a></div>
-    </article>
-  </section>
+  <div class="grid">
+    <section class="panel s8"><header><h2>7-day forecast</h2><span class="tag">Sharon Center · Open-Meteo</span></header><div class="body"><div id="forecastGrid" class="forecast-grid"><p>Loading forecast…</p></div><p class="note" style="margin:14px 0 0">Forecast values come from a numerical weather model, not from the station.</p></div></section>
+    <section class="panel s4"><header><h2>Personal station</h2></header><div class="body">
+      <div class="rows"><div><span>Station ID</span><b>KOHWADSW119</b></div><div><span>Source</span><b class="ok">Official PWS API</b></div><div><span>Indoor readings</span><b>Not shown</b></div></div>
+      <p></p><a class="btn primary full" href="https://www.wunderground.com/dashboard/pws/KOHWADSW119" target="_blank" rel="noopener">View live station ↗</a></div></section>
+  </div>
+</div>
 </main>
-<footer id="site-footer"></footer><script src="assets/js/shell.js?v=1"></script><script src="assets/js/config.js"></script>
-<script src="assets/js/weather.js"></script>
-<script src="assets/js/app.js?v=20261214"></script>
+<!-- FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/kc8gw-patch.png" alt="KC8GW station patch" width="72" height="72" loading="lazy">
+        <div>
+          <strong>KC8GW</strong>
+          <p>Greg · Amateur Extra<br>Sharon Center, Ohio · EN91dc<br>GMRS WSGZ373</p>
+        </div>
+      </div>
+      <div>
+        <h4>Radio</h4>
+        <a href="netfinder.html">Net finder</a>
+        <a href="dx.html">DX tracker</a>
+        <a href="roadmap.html">Repeater road map</a>
+        <a href="mesh.html">Mesh networks</a>
+      </div>
+      <div>
+        <h4>Sky &amp; weather</h4>
+        <a href="liveatc.html">Live ATC</a>
+        <a href="adsb.html">ADS-B</a>
+        <a href="weather.html">Weather</a>
+        <a href="propagation.html">Solar &amp; HF</a>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <a href="https://www.qrz.com/db/KC8GW" target="_blank" rel="noopener">QRZ.com</a>
+        <a href="https://www.parma575.com/" target="_blank" rel="noopener">Parma 575</a>
+        <a href="https://www.theblowtorchofparma.com/" target="_blank" rel="noopener">The Blowtorch of Parma</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© <span id="copyrightYear">2026</span> KC8GW · 73 and good DX</span>
+      <span><i class="led" id="metarBotStatus" data-state="unknown" role="img" aria-label="METAR bot status unknown"></i>METAR bot</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/metar-status.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<!-- FOOTER:END -->
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/weather.js" defer></script>
 </body>
 </html>

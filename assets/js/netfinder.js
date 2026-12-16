@@ -1,1 +1,161 @@
-(()=>{const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];let db=[],pos=null,filter='ALL',hfBand='ALL',updated='—';const rad=()=>Number($('#radius')?.value||250);function hav(a,b,c,d){const R=3958.8,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;const q=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(q))}function easternParts(){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false,day:'numeric'}).formatToParts(new Date());let o={};parts.forEach(x=>o[x.type]=x.value);return o}const dmap={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};function state(n){const p=easternParts(),day=dmap[p.weekday],mins=Number(p.hour)%24*60+Number(p.minute),[h,m]=String(n.time||'00:00').split(':').map(Number),start=h*60+m,end=start+(n.duration||60);let today=(Array.isArray(n.days)?n.days:[]).includes(day);let week=Math.ceil(Number(p.day)/7);if(n.weeks&&!n.weeks.includes(week))today=false;return{today,now:today&&mins>=start&&mins<end}}function typeMatch(n,f){if(f==='RF')return n.type==='RF';if(f==='ALLSTAR')return String(n.type||'').includes('ALLSTAR');if(f==='ECHOLINK')return String(n.type||'').includes('ECHOLINK');if(f==='HF')return n.type==='HF';return true}function render(){let rows=db.map(n=>{let dist=(pos&&Number.isFinite(n.lat))?hav(pos.lat,pos.lon,n.lat,n.lon):null;return{...n,dist,s:state(n)}}).filter(n=>{if(filter==='NOW'&&!n.s.now)return false;if(filter==='TODAY'&&!n.s.today)return false;if(!['NOW','TODAY','ALL'].includes(filter)&&!typeMatch(n,filter))return false;if(pos&&n.type==='RF'&&n.dist!==null&&n.dist>rad())return false;if(filter==='HF'&&hfBand!=='ALL'&&n.band!==hfBand)return false;return true}).sort((a,b)=>(a.s.now===b.s.now?0:a.s.now?-1:1)||(a.dist??99999)-(b.dist??99999)||String(a.time||'').localeCompare(String(b.time||'')));$('#netCount').textContent=rows.length;$('#dataUpdated').textContent=updated;if(!rows.length){$('#netList').innerHTML='<article class="instrument"><div class="body"><h3>No matching nets</h3><p class="update-note">Try TODAY or ALL NETS, increase the RF radius, or clear/change your location.</p></div></article>';return}$('#netList').innerHTML=rows.map(n=>{const badges=[n.type==='RF'?'<span class="net-badge rf">RF</span>':'',n.type==='HF'?`<span class="net-badge hf">HF ${n.band||''}</span>`:'',String(n.type||'').includes('ALLSTAR')?'<span class="net-badge as">ALLSTAR</span>':'',String(n.type||'').includes('ECHOLINK')?'<span class="net-badge el">ECHOLINK</span>':''].join('');const live=n.s.now?'<span class="scheduled-now">● SCHEDULED NOW</span>':'';const dist=n.dist!==null?`<span>${n.dist.toFixed(1)} mi away</span>`:'';return `<article class="net-card instrument"><header><div><span class="panel-kicker">${live||'PUBLISHED SCHEDULE'}</span><h3>${n.name}</h3></div><div>${badges}</div></header><div class="body"><div class="net-details"><div><span>WHEN</span><b>${daysText(n.days)} · ${fmt(n.time)} ET</b></div>${n.frequency?`<div><span>${n.type==='HF'?'HF':'RF'}</span><b>${n.frequency}${n.tone?' · '+n.tone:''}</b></div>`:''}${n.allstar?`<div><span>ALLSTAR</span><b>${n.allstar}</b></div>`:''}${n.echolink?`<div><span>ECHOLINK</span><b>${n.echolink}</b></div>`:''}<div><span>AREA</span><b>${n.area}</b></div>${dist?`<div><span>DISTANCE</span><b>${dist}</b></div>`:''}</div><p class="update-note">${n.notes||''}</p><a class="btn" target="_blank" rel="noopener" href="${n.source}">NET / SOURCE INFO ↗</a></div></article>`}).join('')}function daysText(ds){const a=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];return Array.isArray(ds)&&ds.length===5&&ds.join()==='1,2,3,4,5'?'Mon–Fri':(Array.isArray(ds)?ds:[]).map(x=>a[x]||'?').join(', ')}function fmt(t){let[h,m]=t.split(':').map(Number),ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`}function setPos(lat,lon,label){pos={lat,lon};$('#locationLabel').textContent=label;$('#locationStatus').textContent=`Using ${label}. Location stays in this browser session and is only used for distance sorting.`;render()}$$('.net-tabs button').forEach(b=>b.onclick=()=>{$$('.net-tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;$('#hfBandTabs').hidden=filter!=='HF';render()});$$('#hfBandTabs button').forEach(b=>b.onclick=()=>{$$('#hfBandTabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');hfBand=b.dataset.band;render()});$$('.net-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.filter==='ALL'));$('#radius').onchange=render;$('#useLocation').onclick=()=>{if(!navigator.geolocation){$('#locationStatus').textContent='Geolocation is not supported by this browser.';return}$('#locationStatus').textContent='Requesting browser location permission…';navigator.geolocation.getCurrentPosition(p=>setPos(p.coords.latitude,p.coords.longitude,'My location'),e=>$('#locationStatus').textContent='Location was not available: '+e.message,{enableHighAccuracy:false,timeout:10000})};$('#findPlace').onclick=async()=>{let q=$('#placeInput').value.trim();if(!q)return;$('#locationStatus').textContent='Looking up location…';try{let r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q),{headers:{'Accept':'application/json'}}),j=await r.json();if(!j.length)throw Error('No matching location found');setPos(+j[0].lat,+j[0].lon,q)}catch(e){$('#locationStatus').textContent='Could not look up that location. Try a city/state or ZIP.'}};fetch('assets/data/nets.json',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(j=>{if(!Array.isArray(j.nets))throw Error('Expected a nets array');db=j.nets.filter(n=>n&&typeof n==='object'&&n.name);updated=j.updated||'—';render()}).catch(e=>{console.error('KC8GW Net Finder:',e);$('#netList').textContent='Net directory error: '+e.message})})();
+/* Net finder. Data: assets/data/nets.json (schema documented in README.md). */
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const STATION = { lat: 41.0948, lon: -81.7254, label: 'KC8GW · Sharon Center, OH' };
+  const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const DAY_INDEX = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+  let nets = [], pos = null, filter = 'ALL', hfBand = 'ALL', updated = '—';
+
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+  const radius = () => Number($('#radius')?.value || 50);
+
+  // Great-circle distance in miles
+  function miles(lat1, lon1, lat2, lon2) {
+    const R = 3958.8, rad = Math.PI / 180;
+    const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+
+  // Current Eastern time pieces (net times are published in Eastern)
+  function easternNow() {
+    const o = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', day: 'numeric' })
+      .formatToParts(new Date()).forEach(p => { o[p.type] = p.value; });
+    return { day: DAY_INDEX[o.weekday], minutes: Number(o.hour) * 60 + Number(o.minute), date: Number(o.day) };
+  }
+
+  function schedule(net, now) {
+    const [h, m] = String(net.time || '00:00').split(':').map(Number);
+    const start = h * 60 + m, end = start + (net.duration || 60);
+    let today = (net.days || []).includes(now.day);
+    if (today && net.weeks && !net.weeks.includes(Math.ceil(now.date / 7))) today = false;
+    return { today, now: today && now.minutes >= start && now.minutes < end };
+  }
+
+  const has = (net, word) => String(net.type || '').includes(word);
+  function typeMatch(net, f) {
+    if (f === 'RF') return net.type === 'RF';
+    if (f === 'ALLSTAR') return has(net, 'ALLSTAR');
+    if (f === 'ECHOLINK') return has(net, 'ECHOLINK');
+    if (f === 'HF') return net.type === 'HF';
+    return true;
+  }
+
+  function daysText(days = []) {
+    if (days.length === 5 && days.join() === '1,2,3,4,5') return 'Mon–Fri';
+    if (days.length === 7) return 'Daily';
+    return days.map(d => DAY_NAMES[d] || '?').join(', ');
+  }
+  function clock(t) {
+    let [h, m] = String(t || '0:0').split(':').map(Number);
+    const ap = h >= 12 ? 'PM' : 'AM';
+    return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${ap}`;
+  }
+
+  function card(n) {
+    const badges = [
+      n.type === 'RF' ? '<span class="badge rf">RF</span>' : '',
+      n.type === 'HF' ? `<span class="badge hf">HF ${esc(n.band || '')}</span>` : '',
+      has(n, 'ALLSTAR') ? '<span class="badge as">ALLSTAR</span>' : '',
+      has(n, 'ECHOLINK') ? '<span class="badge el">ECHOLINK</span>' : ''
+    ].join('');
+    const weeks = n.weeks ? ` · weeks ${n.weeks.join(', ')}` : '';
+    const row = (k, v) => v ? `<div><span>${k}</span><b>${esc(v)}</b></div>` : '';
+    const src = safeUrl(n.source);
+    return `<article class="panel net-card">
+      <header><div><span class="${n.s.now ? 'on-now' : 'tag'}">${n.s.now ? '● SCHEDULED NOW' : 'PUBLISHED SCHEDULE'}</span><h3>${esc(n.name)}</h3></div><div>${badges}</div></header>
+      <div class="body">
+        <div class="net-details">
+          ${row('WHEN', `${daysText(n.days)}${weeks} · ${clock(n.time)} ET`)}
+          ${row(n.type === 'HF' ? 'HF' : 'FREQ', n.frequency ? n.frequency + (n.tone ? ' · ' + n.tone : '') : '')}
+          ${row('ALLSTAR', n.allstar)}${row('ECHOLINK', n.echolink)}${row('AREA', n.area)}
+          ${n.dist != null ? row('DISTANCE', n.dist.toFixed(1) + ' mi') : ''}
+        </div>
+        ${n.notes ? `<p class="net-note">${esc(n.notes)}</p>` : ''}
+        ${src ? `<a class="btn" target="_blank" rel="noopener" href="${esc(src)}">Net / source info ↗</a>` : ''}
+      </div></article>`;
+  }
+
+  function render() {
+    const now = easternNow();
+    const rows = nets.map(n => ({
+      ...n,
+      dist: pos && Number.isFinite(n.lat) && Number.isFinite(n.lon) ? miles(pos.lat, pos.lon, n.lat, n.lon) : null,
+      s: schedule(n, now)
+    })).filter(n => {
+      if (filter === 'NOW' && !n.s.now) return false;
+      if (filter === 'TODAY' && !n.s.today) return false;
+      if (!['NOW', 'TODAY', 'ALL'].includes(filter) && !typeMatch(n, filter)) return false;
+      if (pos && n.type === 'RF' && n.dist !== null && n.dist > radius()) return false;
+      if (filter === 'HF' && hfBand !== 'ALL' && n.band !== hfBand) return false;
+      return true;
+    }).sort((a, b) =>
+      (a.s.now === b.s.now ? 0 : a.s.now ? -1 : 1) ||
+      (a.dist ?? 99999) - (b.dist ?? 99999) ||
+      String(a.time || '').localeCompare(String(b.time || '')));
+
+    $('#netCount').textContent = rows.length;
+    $('#dataUpdated').textContent = updated;
+    $('#netList').innerHTML = rows.length ? rows.map(card).join('') :
+      '<div class="panel s12"><div class="body"><h3>No matching nets</h3><p class="muted">Try TODAY or ALL NETS, widen the radius, or change your location.</p></div></div>';
+  }
+
+  function setPos(p, label) {
+    pos = { lat: p.lat, lon: p.lon };
+    $('#locationLabel').textContent = label;
+    $('#locationStatus').textContent = `Using ${label}. Location stays in your browser and is only used to sort by distance.`;
+    render();
+  }
+
+  // Filter buttons
+  $$('#netTabs .chip').forEach(b => b.addEventListener('click', () => {
+    $$('#netTabs .chip').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+    b.classList.add('active'); b.setAttribute('aria-pressed', 'true');
+    filter = b.dataset.filter;
+    $('#hfBandTabs').hidden = filter !== 'HF';
+    render();
+  }));
+  $$('#hfBandTabs .chip').forEach(b => b.addEventListener('click', () => {
+    $$('#hfBandTabs .chip').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); hfBand = b.dataset.band; render();
+  }));
+  $('#radius').addEventListener('change', render);
+
+  $('#useStation').addEventListener('click', () => setPos(STATION, STATION.label));
+  $('#useLocation').addEventListener('click', () => {
+    const status = $('#locationStatus');
+    if (!navigator.geolocation) { status.textContent = 'This browser does not support location.'; return; }
+    status.textContent = 'Waiting for browser location permission…';
+    navigator.geolocation.getCurrentPosition(
+      p => setPos({ lat: p.coords.latitude, lon: p.coords.longitude }, 'My location'),
+      e => { status.textContent = 'Location was not available: ' + e.message; },
+      { enableHighAccuracy: false, timeout: 10000 });
+  });
+  async function findPlace() {
+    const q = $('#placeInput').value.trim(); if (!q) return;
+    const status = $('#locationStatus'); status.textContent = 'Looking up location…';
+    try {
+      const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q), { headers: { Accept: 'application/json' } });
+      const j = await r.json();
+      if (!j.length) throw new Error('not found');
+      setPos({ lat: +j[0].lat, lon: +j[0].lon }, q);
+    } catch { status.textContent = 'Could not find that place. Try a city and state, or a ZIP code.'; }
+  }
+  $('#findPlace').addEventListener('click', findPlace);
+  $('#placeInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); findPlace(); } });
+
+  fetch('assets/data/nets.json', { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => {
+      if (!Array.isArray(j.nets)) throw new Error('Expected a nets array');
+      nets = j.nets.filter(n => n && typeof n === 'object' && n.name);
+      updated = j.updated || '—';
+      render();
+    })
+    .catch(e => { console.error('Net finder:', e); $('#netList').textContent = 'The net directory did not load: ' + e.message; });
+})();

@@ -1,1 +1,125 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KC8GW Net Manager</title><style>body{font:16px system-ui;background:#091522;color:#e6f0f8;max-width:1100px;margin:auto;padding:24px}a{color:#82cfff}input,select,textarea,button{font:inherit;padding:9px;border-radius:6px;border:1px solid #52718a}input,select,textarea{background:#152a3d;color:white}button{background:#1c577c;color:white;cursor:pointer}button:hover{background:#2879a6}label{display:grid;gap:5px}form,.panel{background:#102336;padding:18px;border-radius:10px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #385268;padding:9px;text-align:left}small,.muted{color:#b7cad9}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.warn{background:#493b18;padding:12px;border-radius:6px}#status{min-height:24px}button:focus,input:focus{outline:2px solid #92dcff}</style></head><body><a href="netfinder.html">← Net Finder</a><h1>KC8GW · Net Source Manager</h1><p class="warn"><b>Local editing tool:</b> This page does not authenticate or write to GitHub. Edit entries here, download the updated <code>nets.json</code>, then commit it to <code>assets/data/nets.json</code>. Do not publish private credentials in this site.</p><div class="actions"><button id="download">Download updated nets.json</button><button id="importjson">Import nets.json</button><button id="importcsv">Import CSV</button><button id="reset">Reload published data</button><input id="file" type="file" accept=".json,.csv" hidden></div><p id="status" role="status"></p><section class="panel"><h2>Source registry</h2><p class="muted">Sources are grouped by URL from the current net entries. Source enable/disable affects the downloaded public directory; no remote scraping occurs.</p><div id="sources"></div></section><form id="editor"><h2 id="heading">Add net</h2><div class="grid"><label>Net name<input name="name" required maxlength="160"></label><label>Type<select name="type"><option>RF</option><option>HF</option><option>ALLSTAR</option><option>ECHOLINK</option><option>ALLSTAR/ECHOLINK</option></select></label><label>Days (Sun=0, comma separated)<input name="days" placeholder="1,3,5" required></label><label>Time (24h Eastern)<input name="time" type="time" required></label><label>Duration (minutes)<input name="duration" type="number" min="1" max="1440" value="60"></label><label>Frequency<input name="frequency"></label><label>PL / Tone<input name="tone"></label><label>Area<input name="area"></label><label>HF band<input name="band" placeholder="40m"></label><label>AllStar<input name="allstar"></label><label>EchoLink<input name="echolink"></label><label>Latitude<input name="lat" type="number" step="any" min="-90" max="90"></label><label>Longitude<input name="lon" type="number" step="any" min="-180" max="180"></label><label>Source URL<input name="source" type="url" placeholder="https://..."></label><label>Weeks (optional, 1-5)<input name="weeks" placeholder="1,3"></label></div><label>Notes<textarea name="notes" rows="2"></textarea></label><div class="actions"><button type="submit">Save entry</button><button type="button" id="cancel">Clear form</button></div></form><section class="panel"><h2>Net entries (<span id="count">0</span>)</h2><label>Search<input id="search" placeholder="Search name, area, source"></label><div style="overflow:auto"><table><thead><tr><th>Net</th><th>Schedule</th><th>Source</th><th>Actions</th></tr></thead><tbody id="entries"></tbody></table></div></section><script src="assets/js/net-manager.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Net manager · KC8GW</title>
+<meta name="description" content="Local editor for the KC8GW net directory.">
+<meta name="theme-color" content="#050b13">
+<link rel="canonical" href="https://kc8gw.com/net-manager.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KC8GW">
+<meta property="og:title" content="Net manager · KC8GW">
+<meta property="og:description" content="Local editor for the KC8GW net directory.">
+<meta property="og:image" content="https://kc8gw.com/assets/images/kc8gw-patch.png">
+<meta property="og:url" content="https://kc8gw.com/net-manager.html">
+<link rel="icon" href="assets/images/kc8gw-patch.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/images/kc8gw-patch.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=2026-12">
+<noscript><style>.menu-toggle{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- HEADER:START -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="KC8GW home">
+      <img src="assets/images/kc8gw-patch.png" alt="" width="46" height="46">
+      <span><b>KC8GW</b><small>EN91dc · SHARON CENTER, OH</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <details class="nav-group"><summary>Radio</summary><div><a href="netfinder.html">Net finder</a><a href="dx.html">DX tracker</a><a href="roadmap.html">Repeater road map</a><a href="mesh.html">Mesh networks</a><a href="qrz.html">QRZ profile</a><a href="shack.html">The shack</a></div></details>
+      <details class="nav-group"><summary>Aviation</summary><div><a href="liveatc.html">Live ATC</a><a href="adsb.html">ADS-B</a></div></details>
+      <details class="nav-group"><summary>Conditions</summary><div><a href="weather.html">Weather</a><a href="propagation.html">Solar &amp; HF</a></div></details>
+      <details class="nav-group"><summary>More</summary><div><a href="projects.html">Projects</a><a href="media.html">Photos &amp; video</a></div></details>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<!-- HEADER:END -->
+<main id="main">
+<div class="wrap page-head"><p class="eyebrow">Admin tool</p><h1>Net manager</h1><p>A local editor for <code>assets/data/nets.json</code>. It does not log in or write to GitHub: edit here, download the JSON, then commit it.</p></div>
+<div class="wrap manager">
+  <div class="warn-box"><b>How it works.</b> Changes stay in this browser tab. When you’re done, press Download, replace <code>assets/data/nets.json</code> in the repo and commit. Don’t put passwords or private info in net entries — the file is public.</div>
+  <div class="actions">
+    <button id="download" type="button">Download updated nets.json</button>
+    <button id="importjson" type="button">Import nets.json</button>
+    <button id="importcsv" type="button">Import CSV</button>
+    <button id="reset" type="button">Reload published data</button>
+    <input id="file" type="file" accept=".json,.csv" hidden>
+  </div>
+  <p id="status" role="status" class="muted"></p>
+  <section class="panel"><header><h2>Source registry</h2></header><div class="body">
+    <p class="muted">Sources are grouped by URL from the current entries. Un-ticking a source leaves its nets out of the downloaded file. Nothing is scraped.</p>
+    <div id="sources"></div></div></section>
+  <form id="editor">
+    <h2 id="heading">Add net</h2>
+    <div class="manager-grid">
+      <div class="field"><label>Net name<input name="name" required maxlength="160"></label></div>
+      <div class="field"><label>Type<select name="type"><option>RF</option><option>HF</option><option>ALLSTAR</option><option>ECHOLINK</option><option>ALLSTAR/ECHOLINK</option></select></label></div>
+      <div class="field"><label>Days (Sun=0, comma separated)<input name="days" placeholder="1,3,5" required></label></div>
+      <div class="field"><label>Time (24h Eastern)<input name="time" type="time" required></label></div>
+      <div class="field"><label>Duration (minutes)<input name="duration" type="number" min="1" max="1440" value="60"></label></div>
+      <div class="field"><label>Frequency<input name="frequency" ></label></div><div class="field"><label>PL / tone<input name="tone" ></label></div><div class="field"><label>Area<input name="area" ></label></div>
+      <div class="field"><label>HF band<input name="band" placeholder="40m"></label></div><div class="field"><label>AllStar<input name="allstar" ></label></div><div class="field"><label>EchoLink<input name="echolink" ></label></div>
+      <div class="field"><label>Latitude<input name="lat" type="number" step="any" min="-90" max="90"></label></div><div class="field"><label>Longitude<input name="lon" type="number" step="any" min="-180" max="180"></label></div>
+      <div class="field"><label>Source URL<input name="source" type="url" placeholder="https://…"></label></div><div class="field"><label>Weeks (optional, 1–5)<input name="weeks" placeholder="1,3"></label></div>
+    </div>
+    <div class="field"><label>Notes<textarea name="notes" rows="2"></textarea></label></div>
+    <div class="actions"><button type="submit">Save entry</button><button type="button" id="cancel">Clear form</button></div>
+  </form>
+  <section class="panel"><header><h2>Net entries (<span id="count">0</span>)</h2></header><div class="body">
+    <div class="field"><label for="search">Search</label><input id="search" placeholder="Search name, area, source"></div>
+    <div class="table-wrap"><table><thead><tr><th>Net</th><th>Schedule</th><th>Source</th><th>Actions</th></tr></thead><tbody id="entries"></tbody></table></div>
+  </div></section>
+</div>
+</main>
+<!-- FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/kc8gw-patch.png" alt="KC8GW station patch" width="72" height="72" loading="lazy">
+        <div>
+          <strong>KC8GW</strong>
+          <p>Greg · Amateur Extra<br>Sharon Center, Ohio · EN91dc<br>GMRS WSGZ373</p>
+        </div>
+      </div>
+      <div>
+        <h4>Radio</h4>
+        <a href="netfinder.html">Net finder</a>
+        <a href="dx.html">DX tracker</a>
+        <a href="roadmap.html">Repeater road map</a>
+        <a href="mesh.html">Mesh networks</a>
+      </div>
+      <div>
+        <h4>Sky &amp; weather</h4>
+        <a href="liveatc.html">Live ATC</a>
+        <a href="adsb.html">ADS-B</a>
+        <a href="weather.html">Weather</a>
+        <a href="propagation.html">Solar &amp; HF</a>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <a href="https://www.qrz.com/db/KC8GW" target="_blank" rel="noopener">QRZ.com</a>
+        <a href="https://www.parma575.com/" target="_blank" rel="noopener">Parma 575</a>
+        <a href="https://www.theblowtorchofparma.com/" target="_blank" rel="noopener">The Blowtorch of Parma</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© <span id="copyrightYear">2026</span> KC8GW · 73 and good DX</span>
+      <span><i class="led" id="metarBotStatus" data-state="unknown" role="img" aria-label="METAR bot status unknown"></i>METAR bot</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/metar-status.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<!-- FOOTER:END -->
+<script src="assets/js/net-manager.js" defer></script>
+</body>
+</html>

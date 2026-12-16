@@ -34,7 +34,7 @@
       const o=d.observation || d;
       if(!o || !Number.isFinite(Number(o.temp))) throw new Error('No current station observation returned');
 
-      put('stationName',o.neighborhood || 'KC8GW Personal Weather Station');
+      put('stationName',o.neighborhood || 'KC8GW Weather Station');
       put('weatherTemp',`${num(o.temp,1)}°`);
       put('weatherFeels',`${num(heatOrChill(o),1)}°`);
       put('weatherHumidity',`${num(o.humidity)}%`);
@@ -65,7 +65,7 @@
   async function loadForecast(){
     const grid=$('forecastGrid'); if(!grid) return;
     try{
-      const url='https://api.open-meteo.com/v1/forecast?latitude=41.4048&longitude=-81.7229&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=7';
+      const url='https://api.open-meteo.com/v1/forecast?latitude=41.0948&longitude=-81.7254&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=7';
       const r=await fetch(url,{cache:'no-store'}); if(!r.ok) throw new Error(`Forecast ${r.status}`); const d=await r.json();
       grid.innerHTML=d.daily.time.map((date,i)=>`<article class="forecast-day"><span>${new Date(date+'T12:00:00').toLocaleDateString([], {weekday:'short'})}</span><b>${Math.round(d.daily.temperature_2m_max[i])}°</b><small>${Math.round(d.daily.temperature_2m_min[i])}° low</small><em>${codes[d.daily.weather_code[i]]||'Forecast'}</em><i>${d.daily.precipitation_probability_max[i]??0}% rain</i></article>`).join('');
     }catch(e){grid.innerHTML='<p>Forecast is temporarily unavailable.</p>'; console.error(e);}

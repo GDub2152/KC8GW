@@ -1,18 +1,112 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#02070d"><meta name="description" content="KC8GW MeshCore and Meshtastic operations center."><title>MESH | KC8GW</title><link rel="icon" href="assets/images/kc8gw-patch.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/cleanup.css?v=20261213"><link rel="stylesheet" href="assets/css/mesh.css"><link rel="stylesheet" href="assets/css/shell.css?v=1"><link rel="stylesheet" href="assets/css/theme.css?v=1"></head><body><a class="skip-link" href="#main-content">Skip to content</a><header id="site-header"></header><main class="home-main" id="main-content"><section class="page-title"><p class="eyebrow">NORTHEAST OHIO · CLE</p><h2>MESH Operations Center</h2><p class="page-intro">MeshCore first. Independent Meshtastic monitoring when available.</p></section><section class="instrument"><div class="body"><button class="btn blue" id="core">MeshCore</button> <button class="btn" id="tastic">Meshtastic</button><p id="state" role="status">Waiting for data source.</p><p><a href="https://corescope.neomesh.org/#/live">NEO Mesh CoreScope</a> · <a href="https://analyzer.letsmesh.net/">LetsMesh Analyzer</a> · <a href="https://meshtastic.org/">Meshtastic</a></p></div></section><section class="dashboard-grid" id="metrics"></section><section class="dashboard-grid"><article class="instrument wide"><header><h3>24-hour packet activity</h3></header><div class="body"><div id="activity" class="mesh-bars"></div></div></article><article class="instrument wide"><header><h3>Recent receptions</h3></header><div class="body mesh-scroll"><table><thead><tr><th>UTC</th><th>Type</th><th>RSSI</th><th>SNR</th></tr></thead><tbody id="recent"></tbody></table></div></article><article class="instrument wide"><header><h3>Identified nodes</h3></header><div class="body mesh-scroll"><p>Nodes discovered through MeshCore advertisements.
-Advertised identities are not yet cryptographically verified.
-Signal readings are from direct receptions only.</p>
-<input id="nodeSearch" type="search"
-placeholder="Search nodes or device types..."
-aria-label="Search discovered nodes"
-style="width:100%;padding:10px;margin-bottom:12px;background:#07121d;color:white;border:1px solid #345;">
-<table><thead><tr>
-<th>Node</th>
-<th>Device type</th>
-<th>RSSI</th>
-<th>SNR</th>
-<th>Direct</th>
-<th>Relayed</th>
-<th>Distance</th>
-<th>Last heard UTC</th>
-</tr></thead><tbody id="nodes"></tbody></table></div></article><article class="instrument wide"><header><h3>Station information</h3></header><div class="body"><p>KC8GW-R OBS · Heltec V4 · MeshCore · CLE · 910.525 MHz</p><p>Public view contains reception metadata only. No message text, raw frames, credentials or exact station coordinates are published.</p><p>Local administration stays on the home network.</p></div></article></section></main><script src="assets/js/mesh.js?v=2"></script><footer id="site-footer"></footer><script src="assets/js/shell.js?v=1"></script><script src="assets/js/app.js?v=20261214"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mesh networks · KC8GW</title>
+<meta name="description" content="KC8GW MeshCore and Meshtastic observer for Northeast Ohio: packet activity, receptions and discovered nodes.">
+<meta name="theme-color" content="#050b13">
+<link rel="canonical" href="https://kc8gw.com/mesh.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KC8GW">
+<meta property="og:title" content="Mesh networks · KC8GW">
+<meta property="og:description" content="KC8GW MeshCore and Meshtastic observer for Northeast Ohio: packet activity, receptions and discovered nodes.">
+<meta property="og:image" content="https://kc8gw.com/assets/images/kc8gw-patch.png">
+<meta property="og:url" content="https://kc8gw.com/mesh.html">
+<link rel="icon" href="assets/images/kc8gw-patch.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/images/kc8gw-patch.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=2026-12">
+<noscript><style>.menu-toggle{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- HEADER:START -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="KC8GW home">
+      <img src="assets/images/kc8gw-patch.png" alt="" width="46" height="46">
+      <span><b>KC8GW</b><small>EN91dc · SHARON CENTER, OH</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <details class="nav-group current"><summary>Radio</summary><div><a href="netfinder.html">Net finder</a><a href="dx.html">DX tracker</a><a href="roadmap.html">Repeater road map</a><a href="mesh.html" aria-current="page">Mesh networks</a><a href="qrz.html">QRZ profile</a><a href="shack.html">The shack</a></div></details>
+      <details class="nav-group"><summary>Aviation</summary><div><a href="liveatc.html">Live ATC</a><a href="adsb.html">ADS-B</a></div></details>
+      <details class="nav-group"><summary>Conditions</summary><div><a href="weather.html">Weather</a><a href="propagation.html">Solar &amp; HF</a></div></details>
+      <details class="nav-group"><summary>More</summary><div><a href="projects.html">Projects</a><a href="media.html">Photos &amp; video</a></div></details>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<!-- HEADER:END -->
+<main id="main">
+<div class="wrap page-head"><p class="eyebrow">Northeast Ohio · CLE</p><h1>Mesh networks</h1><p>MeshCore first, with independent Meshtastic monitoring when available. Public view shows reception metadata only.</p></div>
+<div class="wrap stack">
+  <section class="panel"><div class="body">
+    <div class="chips" role="group" aria-label="Network"><button class="chip active" id="core" type="button">MeshCore</button><button class="chip" id="tastic" type="button">Meshtastic</button></div>
+    <p id="state" role="status" style="margin:14px 0 8px">Waiting for data source.</p>
+    <p class="note" style="margin:0"><a href="https://corescope.neomesh.org/#/live">NEO Mesh CoreScope</a> · <a href="https://analyzer.letsmesh.net/">LetsMesh Analyzer</a> · <a href="https://meshtastic.org/">Meshtastic</a></p>
+  </div></section>
+  <div class="readouts" id="metrics"></div>
+  <section class="panel"><header><h2>24-hour packet activity</h2></header><div class="body"><div id="activity" class="bars"></div></div></section>
+  <div class="grid">
+    <section class="panel s12"><header><h2>Recent receptions</h2></header><div class="body"><div class="table-wrap"><table><thead><tr><th>UTC</th><th>Type</th><th>RSSI</th><th>SNR</th></tr></thead><tbody id="recent"></tbody></table></div></div></section>
+    <section class="panel s12"><header><h2>Identified nodes</h2></header><div class="body">
+      <p class="note">Nodes discovered through MeshCore advertisements. Advertised identities are not cryptographically verified. Signal readings are from direct receptions only.</p>
+      <div class="field"><label for="nodeSearch">Search nodes</label><input id="nodeSearch" type="search" placeholder="Node name or device type"></div>
+      <div class="table-wrap"><table><thead><tr><th>Node</th><th>Device</th><th>RSSI</th><th>SNR</th><th>Direct</th><th>Relayed</th><th>Distance</th><th>Last heard UTC</th></tr></thead><tbody id="nodes"></tbody></table></div>
+    </div></section>
+  </div>
+  <section class="panel"><header><h2>Station information</h2></header><div class="body">
+    <p>KC8GW-R OBS · Heltec V4 · MeshCore · CLE · 910.525 MHz</p>
+    <p class="muted" style="margin:0">No message text, raw frames, credentials or exact station coordinates are published. Administration stays on the home network.</p>
+  </div></section>
+</div>
+</main>
+<!-- FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/kc8gw-patch.png" alt="KC8GW station patch" width="72" height="72" loading="lazy">
+        <div>
+          <strong>KC8GW</strong>
+          <p>Greg · Amateur Extra<br>Sharon Center, Ohio · EN91dc<br>GMRS WSGZ373</p>
+        </div>
+      </div>
+      <div>
+        <h4>Radio</h4>
+        <a href="netfinder.html">Net finder</a>
+        <a href="dx.html">DX tracker</a>
+        <a href="roadmap.html">Repeater road map</a>
+        <a href="mesh.html">Mesh networks</a>
+      </div>
+      <div>
+        <h4>Sky &amp; weather</h4>
+        <a href="liveatc.html">Live ATC</a>
+        <a href="adsb.html">ADS-B</a>
+        <a href="weather.html">Weather</a>
+        <a href="propagation.html">Solar &amp; HF</a>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <a href="https://www.qrz.com/db/KC8GW" target="_blank" rel="noopener">QRZ.com</a>
+        <a href="https://www.parma575.com/" target="_blank" rel="noopener">Parma 575</a>
+        <a href="https://www.theblowtorchofparma.com/" target="_blank" rel="noopener">The Blowtorch of Parma</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© <span id="copyrightYear">2026</span> KC8GW · 73 and good DX</span>
+      <span><i class="led" id="metarBotStatus" data-state="unknown" role="img" aria-label="METAR bot status unknown"></i>METAR bot</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/metar-status.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<!-- FOOTER:END -->
+<script src="assets/js/mesh.js" defer></script>
+</body>
+</html>

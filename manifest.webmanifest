@@ -1,15 +1,13 @@
 {
-  "name": "KC8GW Operations Center",
+  "name": "KC8GW",
   "short_name": "KC8GW",
+  "description": "KC8GW ham radio, aviation and Pi projects",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#02070d",
-  "theme_color": "#02070d",
+  "background_color": "#050b13",
+  "theme_color": "#050b13",
   "icons": [
-    {
-      "src": "assets/images/kc8gw-patch.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    {"src": "assets/images/kc8gw-patch.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
   ]
 }

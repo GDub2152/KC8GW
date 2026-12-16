@@ -2,132 +2,103 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Photo Gallery | KC8GW</title>
-<meta name="description" content="KC8GW amateur radio station and project photo gallery.">
-<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/cleanup.css?v=20261213"><link rel="stylesheet" href="assets/css/shell.css?v=1"><link rel="stylesheet" href="assets/css/theme.css?v=1"></head>
-<body class="gallery-page">
-<a class="skip-link" href="#main-content">Skip to content</a><header id="site-header"></header>
-<main class="wrap" id="main-content">
-  <section class="page-title"><p class="eyebrow">MEDIA · PHOTO COLLECTION</p><h2>KC8GW Photo Gallery</h2><p class="page-intro">Station, aircraft, and aviation photos. Select a photo to open the viewer.</p></section><section class="toolbar">
-    <div id="status" class="status">Loading photo collection…</div>
-    <a class="btn" href="media.html">Back to Media</a>
-  </section>
-
-  <section id="gallery" class="gallery" aria-label="KC8GW station photographs">
-    <div class="empty">Loading gallery…</div>
-  </section>
-
-  <footer class="gallery-note">73 de KC8GW • Cleveland, Ohio</footer>
-</main>
-
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Photo gallery · KC8GW</title>
+<meta name="description" content="KC8GW amateur radio station, aircraft and project photo gallery.">
+<meta name="theme-color" content="#050b13">
+<link rel="canonical" href="https://kc8gw.com/gallery.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KC8GW">
+<meta property="og:title" content="Photo gallery · KC8GW">
+<meta property="og:description" content="KC8GW amateur radio station, aircraft and project photo gallery.">
+<meta property="og:image" content="https://kc8gw.com/assets/images/kc8gw-patch.png">
+<meta property="og:url" content="https://kc8gw.com/gallery.html">
+<link rel="icon" href="assets/images/kc8gw-patch.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/images/kc8gw-patch.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=2026-12">
+<noscript><style>.menu-toggle{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- HEADER:START -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="KC8GW home">
+      <img src="assets/images/kc8gw-patch.png" alt="" width="46" height="46">
+      <span><b>KC8GW</b><small>EN91dc · SHARON CENTER, OH</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <details class="nav-group"><summary>Radio</summary><div><a href="netfinder.html">Net finder</a><a href="dx.html">DX tracker</a><a href="roadmap.html">Repeater road map</a><a href="mesh.html">Mesh networks</a><a href="qrz.html">QRZ profile</a><a href="shack.html">The shack</a></div></details>
+      <details class="nav-group"><summary>Aviation</summary><div><a href="liveatc.html">Live ATC</a><a href="adsb.html">ADS-B</a></div></details>
+      <details class="nav-group"><summary>Conditions</summary><div><a href="weather.html">Weather</a><a href="propagation.html">Solar &amp; HF</a></div></details>
+      <details class="nav-group"><summary>More</summary><div><a href="projects.html">Projects</a><a href="media.html">Photos &amp; video</a></div></details>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<!-- HEADER:END -->
+<main id="main">
+<div class="wrap page-head"><p class="eyebrow">Media · photo collection</p><h1>Photo gallery</h1><p>Station, aircraft and aviation photos. Select a photo to open the viewer; arrow keys move between photos.</p></div>
+<div class="wrap">
+  <div class="toolbar" style="align-items:center"><p id="status" class="muted" style="margin:0">Loading photo collection…</p><a class="btn" href="media.html">Back to media</a></div>
+  <section id="gallery" class="gallery" aria-label="KC8GW photographs"></section>
+</div>
 <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="viewer">
     <button id="close" class="close" type="button" aria-label="Close">×</button>
     <button id="prev" class="prev" type="button" aria-label="Previous photo">‹</button>
-    <img id="viewerImage" src="" alt="KC8GW gallery photo">
+    <img id="viewerImage" src="" alt="">
     <button id="next" class="next" type="button" aria-label="Next photo">›</button>
     <div id="counter" class="counter"></div>
   </div>
 </div>
-
-<footer id="site-footer"></footer><script src="assets/js/shell.js?v=1"></script><script>const API = "assets/data/gallery.json";
-
-const gallery = document.getElementById("gallery");
-const statusText = document.getElementById("status");
-const lightbox = document.getElementById("lightbox");
-const viewerImage = document.getElementById("viewerImage");
-const counter = document.getElementById("counter");
-let photos = [];
-let current = 0;
-
-function isImage(name){
-  return /\.(jpe?g|png|gif|webp|avif)$/i.test(name);
-}
-
-function prettyName(name){
-  return name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ");
-}
-
-function render(){
-  gallery.innerHTML = "";
-  if(!photos.length){
-    gallery.innerHTML = '<div class="empty">No photos are available yet.</div>';
-    statusText.textContent = "No photos found.";
-    return;
-  }
-
-  photos.forEach((photo,index)=>{
-    const button = document.createElement("button");
-    button.className = "tile";
-    button.type = "button";
-    button.setAttribute("aria-label",`Open photo ${index+1}`);
-    const img = document.createElement("img");
-    img.src = photo.download_url;
-    img.alt = prettyName(photo.name);
-    img.loading = "lazy";
-    img.decoding = "async";
-    button.appendChild(img);
-    button.addEventListener("click",()=>openViewer(index));
-    gallery.appendChild(button);
-  });
-
-  statusText.textContent = `${photos.length} photos • Click any image to open the viewer`;
-}
-
-function openViewer(index){
-  current = index;
-  updateViewer();
-  lightbox.classList.add("open");
-  document.body.style.overflow = "hidden";
-  document.getElementById("close").focus();
-}
-function closeViewer(){
-  lightbox.classList.remove("open");
-  document.body.style.overflow = "";
-}
-function updateViewer(){
-  if(!photos.length) return;
-  viewerImage.src = photos[current].download_url;
-  viewerImage.alt = prettyName(photos[current].name);
-  counter.textContent = `${current+1} / ${photos.length}`;
-}
-function move(step){
-  current = (current + step + photos.length) % photos.length;
-  updateViewer();
-}
-
-document.getElementById("close").addEventListener("click",closeViewer);
-document.getElementById("prev").addEventListener("click",()=>move(-1));
-document.getElementById("next").addEventListener("click",()=>move(1));
-lightbox.addEventListener("click",(e)=>{ if(e.target===lightbox) closeViewer(); });
-document.addEventListener("keydown",(e)=>{
-  if(!lightbox.classList.contains("open")) return;
-  if(e.key==="Escape") closeViewer();
-  if(e.key==="ArrowLeft") move(-1);
-  if(e.key==="ArrowRight") move(1);
-});
-
-fetch(API,{headers:{"Accept":"application/vnd.github+json"}})
-  .then(r=>{
-    if(!r.ok) throw new Error(`Gallery request returned ${r.status}`);
-    return r.json();
-  })
-  .then(items=>{
-    photos = items
-      .filter(item=>item.type==="file" && isImage(item.name))
-      .sort((a,b)=>b.name.localeCompare(a.name));
-    render();
-  })
-  .catch(err=>{
-    console.error(err);
-    gallery.innerHTML = `
-      <div class="empty">
-        The photo collection could not load right now.<br>
-        Please reload the page or return to Media.
-      </div>`;
-    statusText.textContent = "Gallery temporarily unavailable.";
-  });
-</script>
-<script src="assets/js/app.js?v=20261214"></script></body>
+</main>
+<!-- FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/kc8gw-patch.png" alt="KC8GW station patch" width="72" height="72" loading="lazy">
+        <div>
+          <strong>KC8GW</strong>
+          <p>Greg · Amateur Extra<br>Sharon Center, Ohio · EN91dc<br>GMRS WSGZ373</p>
+        </div>
+      </div>
+      <div>
+        <h4>Radio</h4>
+        <a href="netfinder.html">Net finder</a>
+        <a href="dx.html">DX tracker</a>
+        <a href="roadmap.html">Repeater road map</a>
+        <a href="mesh.html">Mesh networks</a>
+      </div>
+      <div>
+        <h4>Sky &amp; weather</h4>
+        <a href="liveatc.html">Live ATC</a>
+        <a href="adsb.html">ADS-B</a>
+        <a href="weather.html">Weather</a>
+        <a href="propagation.html">Solar &amp; HF</a>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <a href="https://www.qrz.com/db/KC8GW" target="_blank" rel="noopener">QRZ.com</a>
+        <a href="https://www.parma575.com/" target="_blank" rel="noopener">Parma 575</a>
+        <a href="https://www.theblowtorchofparma.com/" target="_blank" rel="noopener">The Blowtorch of Parma</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© <span id="copyrightYear">2026</span> KC8GW · 73 and good DX</span>
+      <span><i class="led" id="metarBotStatus" data-state="unknown" role="img" aria-label="METAR bot status unknown"></i>METAR bot</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/metar-status.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<!-- FOOTER:END -->
+<script src="assets/js/gallery.js" defer></script>
+</body>
 </html>

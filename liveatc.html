@@ -1,2 +1,100 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#02070d"><link rel="icon" href="assets/images/kc8gw-patch.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="assets/css/style.css"><title>Live ATC | KC8GW</title><meta name="description" content="Official LiveATC links for Cleveland-area air traffic audio."><link rel="stylesheet" href="assets/css/cleanup.css?v=20261213"><link rel="stylesheet" href="assets/css/shell.css?v=1"><link rel="stylesheet" href="assets/css/theme.css?v=1"></head><body><a class="skip-link" href="#main-content">Skip to content</a><header id="site-header"></header><main id="main-content" class="home-main"><section class="page-title"><p class="eyebrow">AVIATION AUDIO</p><h2>Live Air Traffic Control</h2><p class="page-intro">Launch official LiveATC.net feeds in a new browser tab. Audio remains hosted and controlled by LiveATC; this site does not copy, proxy or restream it.</p></section><section class="atc-grid"><article class="instrument"><header><div><span class="panel-kicker">AIRPORT</span><h3>Cleveland Hopkins · KCLE</h3></div></header><div class="body"><p>Airport, approach, tower, ground and regional feeds available through the official KCLE page.</p><a class="btn primary full" href="https://www.liveatc.net/search/?icao=KCLE" target="_blank" rel="noopener">Listen on LiveATC ↗</a></div></article><article class="instrument"><header><div><span class="panel-kicker">ARTCC</span><h3>Cleveland Center · ZOB</h3></div></header><div class="body"><p>Cleveland Air Route Traffic Control Center feeds and sector listings.</p><a class="btn primary full" href="https://www.liveatc.net/search/?icao=ZOB" target="_blank" rel="noopener">Open Cleveland Center ↗</a></div></article><article class="instrument"><header><div><span class="panel-kicker">SEARCH</span><h3>Find Another Airport</h3></div></header><div class="body"><form id="atcSearch" class="atc-search"><label for="icao">Airport ICAO code</label><div><input id="icao" maxlength="4" inputmode="text" placeholder="KCAK" aria-label="ICAO code"><button class="btn" type="submit">OPEN</button></div></form><p class="update-note">Examples: KCLE, KCAK, KBKL, KCGF.</p></div></article></section><section class="notice-panel"><b>Listening note</b><p>Availability and feed status are controlled by LiveATC.net and its volunteer feed providers. Follow LiveATC’s notices and terms when listening or sharing.</p></section></main><footer id="site-footer"></footer><script src="assets/js/shell.js?v=1"></script><script>document.getElementById('atcSearch').addEventListener('submit',e=>{e.preventDefault();const c=document.getElementById('icao').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length>=3)window.open('https://www.liveatc.net/search/?icao='+encodeURIComponent(c),'_blank','noopener');});</script><script src="assets/js/app.js?v=20261214"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Live ATC · KC8GW</title>
+<meta name="description" content="Official LiveATC links for Cleveland Hopkins, Cleveland Center and any airport you search for.">
+<meta name="theme-color" content="#050b13">
+<link rel="canonical" href="https://kc8gw.com/liveatc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KC8GW">
+<meta property="og:title" content="Live ATC · KC8GW">
+<meta property="og:description" content="Official LiveATC links for Cleveland Hopkins, Cleveland Center and any airport you search for.">
+<meta property="og:image" content="https://kc8gw.com/assets/images/kc8gw-patch.png">
+<meta property="og:url" content="https://kc8gw.com/liveatc.html">
+<link rel="icon" href="assets/images/kc8gw-patch.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/images/kc8gw-patch.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=2026-12">
+<noscript><style>.menu-toggle{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- HEADER:START -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="KC8GW home">
+      <img src="assets/images/kc8gw-patch.png" alt="" width="46" height="46">
+      <span><b>KC8GW</b><small>EN91dc · SHARON CENTER, OH</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <details class="nav-group"><summary>Radio</summary><div><a href="netfinder.html">Net finder</a><a href="dx.html">DX tracker</a><a href="roadmap.html">Repeater road map</a><a href="mesh.html">Mesh networks</a><a href="qrz.html">QRZ profile</a><a href="shack.html">The shack</a></div></details>
+      <details class="nav-group current"><summary>Aviation</summary><div><a href="liveatc.html" aria-current="page">Live ATC</a><a href="adsb.html">ADS-B</a></div></details>
+      <details class="nav-group"><summary>Conditions</summary><div><a href="weather.html">Weather</a><a href="propagation.html">Solar &amp; HF</a></div></details>
+      <details class="nav-group"><summary>More</summary><div><a href="projects.html">Projects</a><a href="media.html">Photos &amp; video</a></div></details>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<!-- HEADER:END -->
+<main id="main">
+<div class="wrap page-head"><p class="eyebrow">Aviation audio</p><h1>Live air traffic control</h1><p>Launch official LiveATC.net feeds in a new tab. Audio stays hosted and controlled by LiveATC; this site does not copy, proxy or restream it.</p></div>
+<div class="wrap stack">
+  <div class="grid">
+    <section class="panel s4"><header><h2>Cleveland Hopkins</h2><span class="tag">KCLE</span></header><div class="body"><p>Approach, tower, ground and regional feeds from the official KCLE page.</p><a class="btn primary full" href="https://www.liveatc.net/search/?icao=KCLE" target="_blank" rel="noopener">Listen on LiveATC ↗</a></div></section>
+    <section class="panel s4"><header><h2>Cleveland Center</h2><span class="tag">ZOB · ARTCC</span></header><div class="body"><p>Cleveland Air Route Traffic Control Center feeds and sector listings.</p><a class="btn primary full" href="https://www.liveatc.net/search/?icao=ZOB" target="_blank" rel="noopener">Open Cleveland Center ↗</a></div></section>
+    <section class="panel s4"><header><h2>Another airport</h2><span class="tag">SEARCH</span></header><div class="body">
+      <form id="atcSearch"><label for="icao">Airport ICAO code</label><div class="net-place"><input id="icao" maxlength="4" inputmode="text" placeholder="KCAK" autocomplete="off"><button class="btn" type="submit">Open</button></div></form>
+      <p class="note" style="margin:10px 0 0">Try KCLE, KCAK, KBKL, KCGF.</p></div></section>
+  </div>
+  <div class="notice"><b>Listening note.</b> Availability and feed status are controlled by LiveATC.net and its volunteer feed providers. Follow LiveATC’s notices and terms when listening or sharing.</div>
+</div>
+</main>
+<!-- FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/kc8gw-patch.png" alt="KC8GW station patch" width="72" height="72" loading="lazy">
+        <div>
+          <strong>KC8GW</strong>
+          <p>Greg · Amateur Extra<br>Sharon Center, Ohio · EN91dc<br>GMRS WSGZ373</p>
+        </div>
+      </div>
+      <div>
+        <h4>Radio</h4>
+        <a href="netfinder.html">Net finder</a>
+        <a href="dx.html">DX tracker</a>
+        <a href="roadmap.html">Repeater road map</a>
+        <a href="mesh.html">Mesh networks</a>
+      </div>
+      <div>
+        <h4>Sky &amp; weather</h4>
+        <a href="liveatc.html">Live ATC</a>
+        <a href="adsb.html">ADS-B</a>
+        <a href="weather.html">Weather</a>
+        <a href="propagation.html">Solar &amp; HF</a>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <a href="https://www.qrz.com/db/KC8GW" target="_blank" rel="noopener">QRZ.com</a>
+        <a href="https://www.parma575.com/" target="_blank" rel="noopener">Parma 575</a>
+        <a href="https://www.theblowtorchofparma.com/" target="_blank" rel="noopener">The Blowtorch of Parma</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© <span id="copyrightYear">2026</span> KC8GW · 73 and good DX</span>
+      <span><i class="led" id="metarBotStatus" data-state="unknown" role="img" aria-label="METAR bot status unknown"></i>METAR bot</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/metar-status.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<!-- FOOTER:END -->
+</body>
+</html>

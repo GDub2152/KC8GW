@@ -1,0 +1,11 @@
+After copying this folder over your repo, delete these old files (they stay in git history):
+
+git rm sports.html assets/js/sports.js assets/js/shell.js assets/js/app.js \
+  assets/css/style.css assets/css/cleanup.css assets/css/v2.css assets/css/shell.css assets/css/theme.css assets/css/mesh.css \
+  assets/images/airshow-background.png assets/images/oshkosh-airshow-bg.png \
+  kc8gw-operations-center-v6-production.zip kc8gw-operations-center-v6-rebuilt.zip \
+  kc8gw-operations-center-v6-rebuilt.sha256 kc8gw-operations-center-v6-unified.sha256 \
+  CLEANUP-NOTES.txt
+git rm -r KC8GW-Secretary-Meeting-Minutes-Assistant-v1
+
+(The Pi operations-center zips are not used by the website. Keep copies elsewhere if you still want them.)

@@ -1,1 +1,53 @@
-(()=>{const $=x=>document.getElementById(x);let d={spots:[],counts:{},feeds:{}};function draw(){const now=Date.now()/1000,h=Number($('dx-range').value),q=$('dx-search').value.toLowerCase();const rows=d.spots.filter(x=>x.ts>=now-h*3600&&Object.values(x).join(' ').toLowerCase().includes(q));$('dx-state').textContent=!d.generated_at?'Waiting for collector':now-d.generated_at>900?'Snapshot stale':d.spots[0]&&now-d.spots[0].ts<900?'Recently spotted — not live TX status':'No spot in the last 15 minutes';$('dx-metrics').replaceChildren();for(const [k,v] of [['Spots last 24h',d.counts['24']??'—'],['Spots last 7 days',d.counts['168']??'—'],['Latest frequency',d.spots[0]?(d.spots[0].hz/1e6).toFixed(6)+' MHz':'—'],['Latest report',d.spots[0]?new Date(d.spots[0].ts*1000).toISOString():'—']]){const a=document.createElement('article');a.className='instrument';const t=document.createElement('h3');t.textContent=k;const b=document.createElement('div');b.className='body';b.textContent=v;a.append(t,b);$('dx-metrics').append(a)}$('dx-feeds').textContent=Object.entries(d.feeds).map(([k,v])=>k+': '+v).join(' · ');$('dx-rows').replaceChildren();for(const x of rows.slice(0,500)){const r=$('dx-rows').insertRow();for(const v of [new Date(x.ts*1000).toISOString().replace('T',' ').slice(0,19),(x.hz/1e6).toFixed(6),x.band,x.mode,x.spotter,x.snr==null?'—':x.snr+' dB',x.source])r.insertCell().textContent=v} $('dx-count').textContent=rows.length+' matching stored reports (latest 500 displayed; snapshot holds latest 3,000)';}async function refresh(){try{const r=await fetch('assets/data/dx-spots.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();d=await r.json();draw()}catch{$('dx-state').textContent='Snapshot unavailable; retrying'}}$('dx-range').onchange=draw;$('dx-search').oninput=draw;refresh();setInterval(refresh,60000)})();
+/* DX tracker. Reads assets/data/dx-spots.json written by the Pi collector. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  let data = { spots: [], counts: {}, feeds: {} };
+
+  function draw() {
+    const now = Date.now() / 1000;
+    const hours = Number($('dx-range').value);
+    const q = $('dx-search').value.toLowerCase();
+    const rows = data.spots.filter(s => s.ts >= now - hours * 3600 && Object.values(s).join(' ').toLowerCase().includes(q));
+    const latest = data.spots[0];
+
+    $('dx-state').textContent = !data.generated_at ? 'Waiting for collector'
+      : now - data.generated_at > 900 ? 'Snapshot is stale'
+      : latest && now - latest.ts < 900 ? 'Recently spotted — not live TX status'
+      : 'No spot in the last 15 minutes';
+
+    const metrics = $('dx-metrics'); metrics.replaceChildren();
+    for (const [label, value] of [
+      ['Spots last 24h', data.counts['24'] ?? '—'], ['Spots last 7 days', data.counts['168'] ?? '—'],
+      ['Latest frequency', latest ? (latest.hz / 1e6).toFixed(6) + ' MHz' : '—'],
+      ['Latest report', latest ? new Date(latest.ts * 1000).toISOString().replace('T', ' ').slice(0, 19) + 'Z' : '—']]) {
+      const tile = document.createElement('div'); tile.className = 'readout';
+      const s = document.createElement('span'); s.textContent = label;
+      const b = document.createElement('b'); b.textContent = value;
+      tile.append(s, b); metrics.append(tile);
+    }
+
+    $('dx-feeds').textContent = Object.entries(data.feeds || {}).map(([k, v]) => `${k}: ${v}`).join(' · ');
+
+    const body = $('dx-rows'); body.replaceChildren();
+    for (const s of rows.slice(0, 500)) {
+      const tr = body.insertRow();
+      for (const v of [new Date(s.ts * 1000).toISOString().replace('T', ' ').slice(0, 19), (s.hz / 1e6).toFixed(6), s.band, s.mode, s.spotter, s.snr == null ? '—' : s.snr + ' dB', s.source])
+        tr.insertCell().textContent = v ?? '—';
+    }
+    $('dx-count').textContent = `${rows.length} matching stored reports (latest 500 shown; the snapshot holds the latest 3,000)`;
+  }
+
+  async function refresh() {
+    try {
+      const r = await fetch('assets/data/dx-spots.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error();
+      data = await r.json();
+      draw();
+    } catch { $('dx-state').textContent = 'Snapshot unavailable; retrying'; }
+  }
+  $('dx-range').addEventListener('change', draw);
+  $('dx-search').addEventListener('input', draw);
+  refresh();
+  setInterval(refresh, 60000);
+})();
