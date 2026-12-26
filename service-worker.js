@@ -1,9 +1,9 @@
 /* Network-first cache so the site still opens offline. Bump CACHE to force a refresh. */
-const CACHE = 'kc8gw-v17-cockpit';
+const CACHE = 'kc8gw-v18-corescope';
 const CORE = [
   './', 'index.html', 'netfinder.html', 'weather.html', 'propagation.html', 'liveatc.html', 'adsb.html',
-  'dx.html', 'mesh.html', 'qrz.html', 'contact.html', 'media.html', 'projects.html', 'shack.html', 'roadmap.html',
-  'assets/css/site.css', 'assets/js/site.js', 'assets/data/nets.json', 'assets/images/kc8gw-patch.png'
+  'dx.html', 'mesh.html', 'corescope.html', 'qrz.html', 'contact.html', 'media.html', 'projects.html', 'shack.html', 'roadmap.html',
+  'assets/css/site.css', 'assets/css/corescope.css', 'assets/js/corescope.js', 'assets/js/site.js', 'assets/data/nets.json', 'assets/images/kc8gw-patch.png'
 ];
 
 self.addEventListener('install', e => e.waitUntil(

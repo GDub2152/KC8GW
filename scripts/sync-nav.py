@@ -22,6 +22,7 @@ MENU = [
         ("dx.html", "DX tracker"),
         ("roadmap.html", "Repeater road map"),
         ("mesh.html", "Mesh networks"),
+        ("corescope.html", "CoreScope live"),
         ("qrz.html", "QRZ profile"),
         ("shack.html", "The shack"),
     ]),
@@ -88,6 +89,7 @@ FOOTER = """<!-- FOOTER:START -->
         <a href="dx.html">DX tracker</a>
         <a href="roadmap.html">Repeater road map</a>
         <a href="mesh.html">Mesh networks</a>
+        <a href="corescope.html">CoreScope live</a>
       </div>
       <div>
         <h4>Sky &amp; weather</h4>

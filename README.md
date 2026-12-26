@@ -10,6 +10,9 @@ Static site on GitHub Pages (`CNAME` = kc8gw.com). Plain HTML, one stylesheet, a
 - `cloudflare-worker/` weather and METAR-bot status proxy. `pi/` METAR heartbeat service. Secrets (`WU_API_KEY`, `METAR_STATUS_KEY`) never go in Git.
 - `repeater-road-map/`, `secretary/` stand-alone browser apps.
 
+## CoreScope page
+`corescope.html` shows the NEO Mesh scope inside the page. OVMesh blocks being shown inside other sites, so it opens in its own window. If its admin allows `https://kc8gw.com`, set `embed: true` for `ovmesh` in `assets/js/corescope.js`.
+
 ## Changing the menu or footer
 Edit `MENU` / `FOOTER` in `scripts/sync-nav.py`, then run `python3 scripts/sync-nav.py`. It rewrites the header and footer in every page.
 
